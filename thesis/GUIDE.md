@@ -78,14 +78,14 @@
 - **Bảng mã:** Unicode.
 - **Font chữ:** Times New Roman, kích thước mặc định `13`.
 - **Tiêu đề `PHẦN` & `CHƯƠNG`:** Size `14`, **CHỮ IN HOA, ĐẬM**, canh giữa, Space Before `12pt` / After `12pt`, *Keep with next*, định dạng **`CHƯƠNG 1: ...`** và **`PHỤ LỤC A: ...`**.
-- **Tiêu đề tiểu mục:** Đánh số có dấu chấm `.` sau số mục (`1.`, `1.1.`, `1.1.1.`, `A.1.` — cấp 4 là `a)`): Mức 1 `13pt` **Bold** (chữ thường in đậm, không ép IN HOA); Mức 2 `13pt` ***Bold Italic***; Mức 3 `13pt` *Italic*. Không đặt dấu chấm kết thúc ở cuối câu tiêu đề.
-- **Chế độ dãn dòng:** `1,2 lines`.
-- **Cách khoảng (Tab):** `1,25 cm`.
-- **Header và Footer (`1,27 cm`):**
+- **Tiêu đề tiểu mục:** Đánh số liên cấp có dấu chấm `.` sau số mục (`1.`, `1.1.`, `1.1.1.`, `1.1.1.1.`, `A.1.`): Mức 1 (`Heading 2`) `13pt` **Bold** (không ép IN HOA); Mức 2 (`Heading 3`) `13pt` ***Bold Italic***; Mức 3 (`Heading 4` — `1.1.1.1.`) `13pt` ***Bold Italic***. Không đặt dấu chấm kết thúc ở cuối câu tiêu đề.
+- **Chế độ dãn dòng:** `1,16 lines` (khớp mẫu Word).
+- **Thụt đầu dòng (First line indent):** `1,0 cm`.
+- **Header và Footer (`1,27 cm`, cỡ chữ `12pt`):**
   - **Không đánh số** trang bìa (LV-01, LV-02).
-  - **Phần mở đầu** (trước Phần I — số La-mã chữ thường `i, ii, iii,…`): ẩn Header; hiển thị Footer đường kẻ trên `0.4pt`, trái *`Họ tên – MSSV`*, phải `Trang i`.
-  - **Nội dung chính** (từ Phần I đến hết Phụ lục — số Á-rập `1, 2, 3,…`): Header phải in nghiêng tên đề tài rút gọn + đường kẻ dưới `0.4pt`; Footer đường kẻ trên `0.4pt`, trái *`Họ tên – MSSV`*, phải `Trang 1`.
-- **Dãn đoạn (Paragraph):** Trên (*Before*): `6pt`; dưới (*After*): `6pt`.
+  - **Phần mở đầu** (trước Phần I — số La-mã chữ thường `i, ii, iii,…`): ẩn Header và **ẩn tên sinh viên**; chỉ hiện đường kẻ trên `0.4pt` và số trang `Trang i` căn phải.
+  - **Nội dung chính** (từ Phần I đến hết Phụ lục — số Á-rập `1, 2, 3,…`): Header phải *in nghiêng* tên đề tài rút gọn + đường kẻ dưới `0.4pt`; Footer đường kẻ trên `0.4pt`, trái *in nghiêng* `Họ tên – MSSV`, phải `Trang 1`.
+- **Dãn đoạn (Paragraph):** Before `6pt` / After `0pt` (`parskip = 6pt`).
 - **Công thức:** Thụt vào `2 cm`.
 - **Tài liệu tham khảo:** Đánh số ngoặc vuông **`[1]`, `[2]`, `[3]`…** (`\begin{thebibliography}{99}` hỗ trợ `\cite{key}`), canh trái (`Left`, cỡ `13`):
   - *Sách / Giáo trình:* `[1] Tác giả, *Tên giáo trình/sách*, Nhà xuất bản, Năm.`
@@ -101,7 +101,7 @@
 | Tóm tắt             |     12     | _Italic_            | Justified             |
 | Tên tiểu đoạn mức 1 |     13     | **Bold**            | Left                  |
 | Tên tiểu đoạn mức 2 |     13     | ***Bold, Italic***  | Left                  |
-| Tên tiểu đoạn mức 3 |     13     | _Italic_            | Left                  |
+| Tên tiểu đoạn mức 3 |     13     | ***Bold, Italic***  | Left                  |
 | Nội dung: 13 (Text) |     13     | Normal              | Justified             |
 | Tên khoa học        |     13     | _Italic_            | Justified             |
 | Bảng (table)        |     12     | Normal              | Left                  |

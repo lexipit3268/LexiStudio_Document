@@ -31,30 +31,29 @@
 % --- HEADER / FOOTER ---
 \usepackage{fancyhdr}
 
-% 1. Phần mở đầu (La-mã i, ii, iii...): không header, chỉ có footer + đường kẻ trên
+% 1. Phần mở đầu (La-mã i, ii, iii...): ẩn header & ẩn tên SV, chỉ hiện số trang căn phải + đường kẻ trên
 \fancypagestyle{frontmatter}{
     \fancyhf{}
-    \fancyfoot[L]{\small\itshape \StudentName\ -- \StudentId}
-    \fancyfoot[R]{\small Trang \thepage}
+    \fancyfoot[R]{\fontsize{12pt}{14.4pt}\selectfont Trang \thepage}
     \renewcommand{\headrulewidth}{0pt}
     \renewcommand{\footrulewidth}{0.4pt}
 }
 
-% 2. Phần nội dung chính (Á-rập 1, 2, 3...): header phải in nghiêng tên đề tài + footer
+% 2. Phần nội dung chính (Á-rập 1, 2, 3...): header phải in nghiêng tên đề tài + footer trái in nghiêng tên SV
 \fancypagestyle{mainbody}{
     \fancyhf{}
-    \fancyhead[R]{\small\itshape \ThesisTitleShort}
-    \fancyfoot[L]{\small\itshape \StudentName\ -- \StudentId}
-    \fancyfoot[R]{\small Trang \thepage}
+    \fancyhead[R]{\fontsize{12pt}{14.4pt}\selectfont\itshape \ThesisTitleShort}
+    \fancyfoot[L]{\fontsize{12pt}{14.4pt}\selectfont\itshape \StudentName\ -- \StudentId}
+    \fancyfoot[R]{\fontsize{12pt}{14.4pt}\selectfont Trang \thepage}
     \renewcommand{\headrulewidth}{0.4pt}
     \renewcommand{\footrulewidth}{0.4pt}
 }
 
 \fancypagestyle{plain}{
     \fancyhf{}
-    \fancyhead[R]{\small\itshape \ThesisTitleShort}
-    \fancyfoot[L]{\small\itshape \StudentName\ -- \StudentId}
-    \fancyfoot[R]{\small Trang \thepage}
+    \fancyhead[R]{\fontsize{12pt}{14.4pt}\selectfont\itshape \ThesisTitleShort}
+    \fancyfoot[L]{\fontsize{12pt}{14.4pt}\selectfont\itshape \StudentName\ -- \StudentId}
+    \fancyfoot[R]{\fontsize{12pt}{14.4pt}\selectfont Trang \thepage}
     \renewcommand{\headrulewidth}{0.4pt}
     \renewcommand{\footrulewidth}{0.4pt}
 }
