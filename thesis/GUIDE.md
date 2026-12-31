@@ -87,6 +87,7 @@
   - **Nội dung chính** (từ Phần I đến hết Phụ lục — số Á-rập `1, 2, 3,…`): Header phải *in nghiêng* tên đề tài rút gọn + đường kẻ dưới `0.4pt`; Footer đường kẻ trên `0.4pt`, trái *in nghiêng* `Họ tên – MSSV`, phải `Trang 1`.
 - **Dãn đoạn (Paragraph):** Before `6pt` / After `0pt` (`parskip = 6pt`).
 - **Công thức:** Thụt vào `2 cm`.
+- **Hình ảnh / Sơ đồ có chiều ngang quá lớn (vd: sơ đồ Class, ERD):** Được phép xoay hình nằm ngang (`90°`) bằng môi trường `\begin{sidewaysfigure}...\end{sidewaysfigure}` (gói `rotating`), **tuyệt đối KHÔNG quay ngang trang giấy** (không dùng `landscape`, luôn giữ nguyên trang A4 Portrait cùng Header/Footer đứng xuyên suốt quyển).
 - **Tài liệu tham khảo:** Đánh số ngoặc vuông **`[1]`, `[2]`, `[3]`…** (`\begin{thebibliography}{99}` hỗ trợ `\cite{key}`), canh trái (`Left`, cỡ `13`):
   - *Sách / Giáo trình:* `[1] Tác giả, *Tên giáo trình/sách*, Nhà xuất bản, Năm.`
   - *Bài báo khoa học (IEEE):* `[2] P. Lewis et al., “Tên bài báo,” in *Tên hội nghị/tạp chí*, Năm. URL`
