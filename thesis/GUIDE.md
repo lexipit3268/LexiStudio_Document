@@ -77,17 +77,15 @@
 - **Lề trang:** Top `2 cm`, Bottom `2 cm`, Left `3 cm`, Right `2 cm`.
 - **Bảng mã:** Unicode.
 - **Font chữ:** Times New Roman, kích thước mặc định `13`.
-- **Tiêu đề Chương:** Size `14`, **CHỮ IN HOA, ĐẬM**, canh giữa.
-- **Dấu câu sau tiêu đề:** Sau các chương, mục và tiểu mục **không bỏ bất kỳ dấu chấm nào** (chấm `.`, chấm phẩy `;`, hai chấm `:`).
+- **Tiêu đề `PHẦN` & `CHƯƠNG`:** Size `14`, **CHỮ IN HOA, ĐẬM**, canh giữa, Space Before `12pt` / After `12pt`, *Keep with next*, định dạng **`CHƯƠNG 1: ...`** và **`PHỤ LỤC A: ...`**.
+- **Tiêu đề tiểu mục:** Đánh số có dấu chấm `.` sau số mục (`1.`, `1.1.`, `1.1.1.`, `A.1.` — cấp 4 là `a)`): Mức 1 `13pt` **Bold** (chữ thường in đậm, không ép IN HOA); Mức 2 `13pt` ***Bold Italic***; Mức 3 `13pt` *Italic*. Không đặt dấu chấm kết thúc ở cuối câu tiêu đề.
 - **Chế độ dãn dòng:** `1,2 lines`.
 - **Cách khoảng (Tab):** `1,25 cm`.
-- **Header và Footer:** `1,27 cm`.
+- **Header và Footer (`1,27 cm`):**
+  - **Không đánh số** trang bìa (LV-01, LV-02).
+  - **Phần mở đầu** (trước Phần I — số La-mã chữ thường `i, ii, iii,…`): ẩn Header; hiển thị Footer đường kẻ trên `0.4pt`, trái *`Họ tên – MSSV`*, phải `Trang i`.
+  - **Nội dung chính** (từ Phần I đến hết Phụ lục — số Á-rập `1, 2, 3,…`): Header phải in nghiêng tên đề tài rút gọn + đường kẻ dưới `0.4pt`; Footer đường kẻ trên `0.4pt`, trái *`Họ tên – MSSV`*, phải `Trang 1`.
 - **Dãn đoạn (Paragraph):** Trên (*Before*): `6pt`; dưới (*After*): `6pt`.
-- **Đánh số trang:**
-  - Đánh số ở **giữa trang** (cỡ chữ `13`).
-  - **Không đánh số** trang bìa.
-  - Các trang trước Phần I đánh số bằng **số La-mã chữ thường** (`i, ii, iii, iv, v,…`).
-  - Bắt đầu đánh số bằng **số Á-rập** (`1, 2, 3,…`) từ **Phần I** đến hết phần tài liệu tham khảo và phụ lục.
 - **Công thức:** Thụt vào `2 cm`.
 - **Tài liệu tham khảo:** Đánh số ngoặc vuông **`[1]`, `[2]`, `[3]`…** (`\begin{thebibliography}{99}` hỗ trợ `\cite{key}`), canh trái (`Left`, cỡ `13`):
   - *Sách / Giáo trình:* `[1] Tác giả, *Tên giáo trình/sách*, Nhà xuất bản, Năm.`
@@ -101,8 +99,8 @@
 | :------------------ | :--------: | :------------------ | :-------------------- |
 | Tựa bài             |     18     | Normal              | Centered              |
 | Tóm tắt             |     12     | _Italic_            | Justified             |
-| Tên tiểu đoạn mức 1 |     13     | **BOLD, UPPERCASE** | Left                  |
-| Tên tiểu đoạn mức 2 |     13     | **Bold**            | Left                  |
+| Tên tiểu đoạn mức 1 |     13     | **Bold**            | Left                  |
+| Tên tiểu đoạn mức 2 |     13     | ***Bold, Italic***  | Left                  |
 | Tên tiểu đoạn mức 3 |     13     | _Italic_            | Left                  |
 | Nội dung: 13 (Text) |     13     | Normal              | Justified             |
 | Tên khoa học        |     13     | _Italic_            | Justified             |
