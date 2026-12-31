@@ -1,49 +1,98 @@
-# Quy định viết luận văn tốt nghiệp
+# Quy định & Bố cục Luận văn Tốt nghiệp (KTPM — ĐHCT)
 
-Luận văn tốt nghiệp là kết quả của toàn bộ nỗ lực trong suốt thời gian học tập, là sự thể hiện toàn bộ năng lực của người nghiên cứu. Luận văn được viết có **tối thiểu 50 trang**. Luận văn tốt nghiệp phải thể hiện được những nội dung cơ bản sau đây:
-
-1. **Bìa chính** _(mẫu LV-01)_
-2. **Bìa phụ** _(mẫu LV-02)_
-3. **Lời cảm ơn:** Ghi lời tri ân đến các tổ chức, cá nhân (thầy cô, cha mẹ và những người khác) đã giúp đỡ mình trong suốt quá trình học tập và làm nghiên cứu.
-4. **Mục lục** _(mẫu LV-03)_: Liệt kê các chương mục và số thứ tự trang tương ứng.
-5. **Danh mục hình:** Liệt kê danh sách các hình và số trang.
-6. **Danh mục bảng:** Liệt kê danh sách các bảng và số trang.
-7. **Danh mục ký hiệu và viết tắt:** Liệt kê theo thứ tự Alphabet những ký hiệu và chữ viết tắt trong luận văn để người đọc tiện tra cứu.
-8. **Tóm tắt, Abstract và Từ khóa:** Bao gồm 3 phần:
-   - **Tóm tắt:** Viết nội dung vắn tắt về lý do và bối cảnh của đề tài, ý nghĩa lý thuyết và thực tiễn của đề tài, phương pháp giải quyết của tác giả, kết quả đạt được và vấn đề tồn tại, những dự kiến sau công trình nghiên cứu.
-   - **Abstract:** Phần dịch từ phần tóm tắt trên ra tiếng Anh.
-   - **Từ khóa (Keyword):** Liệt kê một số từ quan trọng nhất trong luận văn, thông thường liệt kê ít nhất 3 từ.
-9. **Chương 1: Tổng quan** — Phần này thường trình bày các vấn đề tổng quan bao gồm:
-   - **a. Đặt vấn đề:** Nêu lên bối cảnh xuất hiện vấn đề, nội dung bài toán đặt ra cần giải quyết.
-   - **b. Lịch sử giải quyết vấn đề:** Vấn đề đã được ai giải quyết, ở đâu, vào lúc nào, kết quả ra sao, còn những tồn tại gì. Nếu vấn đề mới hoàn toàn thì ghi là vấn đề mới, chưa hề được giải quyết bao giờ.
-   - **c. Phạm vi của đề tài:** Xác định chính xác phạm vi, mức độ mà đề tài cần giải quyết. Phạm vi có thể là toàn bộ vấn đề đặt ra hoặc chỉ một số phần trong vấn đề đó.
-   - **d. Phương pháp nghiên cứu / hướng giải quyết vấn đề:** Nêu lên phương pháp nghiên cứu lí thuyết, thực nghiệm, điều tra… để giải quyết bài toán đặt ra.
-10. **Chương 2: Cơ sở lý thuyết:** Trình bày tóm tắt cơ sở lí thuyết sẽ sử dụng để giải quyết vấn đề (cơ sở lí thuyết kế thừa của người đi trước và phần mới xây dựng của tác giả nếu có). Chương này có **tối thiểu 10 trang**.
-11. **Chương 3: Nội dung và kết quả nghiên cứu:**
-    - Kết quả điều tra, thu thập thông tin.
-    - Giải pháp phân tích, thiết kế các mô hình.
+> Chuẩn hóa cấu trúc **3 Phần (`PHẦN I` – `PHẦN II` – `PHẦN III`) + Phụ lục `A/B/C`** theo luận văn mẫu K49 ([Bao_cao_luan_van_final_NHI.pdf](references/Bao_cao_luan_van_final_NHI.pdf)), kết hợp quy tắc trình bày và rubric học phần CT553 ([CT553.pdf](references/CT553.pdf)). Độ dày: **tối thiểu 50 trang, tối đa 80 trang** (không tính phụ lục).
 
 ---
 
-## Quy tắc trình bày luận văn
+## 1. Bố cục chuẩn (Phần & Chương)
 
-- **Khổ giấy:** A4 (`210 × 297 mm`), hướng đứng (_Portrait_).
+### Phần mở đầu *(đánh số La-mã `i, ii, iii...`, không đánh số trang bìa)*
+1. **Bìa chính** *(mẫu LV-01)*
+2. **Bìa phụ** *(mẫu LV-02)*
+3. **Xác nhận chỉnh sửa luận văn theo yêu cầu của Hội đồng**
+4. **Lời cảm ơn**
+5. **Cam kết kết quả**
+6. **Nhận xét của giáo viên hướng dẫn**
+7. **Nhận xét của hội đồng phản biện**
+8. **Mục lục** *(mẫu LV-03)*
+9. **Danh mục bảng**
+10. **Danh mục hình**
+11. **Ký hiệu và thuật ngữ viết tắt** *(xếp theo Alphabet)*
+12. **Tóm tắt / Tóm lược, Abstract và Từ khóa (Keywords)** *(tối thiểu 3 từ khóa)*
+
+### Nội dung chính *(đánh số Á-rập `1, 2, 3...` từ đầu Phần I đến hết Phụ lục)*
+
+> **Nguyên tắc đánh Phần & Chương:** Chỉ **`PHẦN II: NỘI DUNG`** mới chia thành **`CHƯƠNG 1`, `CHƯƠNG 2`, `CHƯƠNG 3`**. Hai phần **`PHẦN I: GIỚI THIỆU`** và **`PHẦN III: KẾT LUẬN`** đánh số mục trực tiếp (`1`, `2`, `3`,…), **không lồng Chương vào bên trong**.
+
+- **PHẦN I: GIỚI THIỆU** *(không chia Chương; đánh mục trực tiếp `1` → `7`)*
+  - `1` Đặt vấn đề
+  - `2` Lịch sử giải quyết vấn đề (`2.1` Các giải pháp trên thế giới · `2.2` Các giải pháp trong nước · `2.3` Những vấn đề còn tồn tại)
+  - `3` Mục tiêu đề tài (`3.1` Mục tiêu tổng quát · `3.2` Mục tiêu cụ thể)
+  - `4` Đối tượng và phạm vi nghiên cứu (`4.1` Đối tượng nghiên cứu · `4.2` Phạm vi nghiên cứu)
+  - `5` Nội dung nghiên cứu (`5.1` Quy trình nghiên cứu · `5.2` Công nghệ sử dụng · `5.3` Công cụ hỗ trợ xây dựng và phát triển · `5.4` Kế hoạch thực hiện)
+  - `6` Những đóng góp chính của đề tài
+  - `7` Bố cục của quyển luận văn
+
+- **PHẦN II: NỘI DUNG** *(gồm 3 Chương)*
+  - **CHƯƠNG 1 MÔ TẢ BÀI TOÁN**
+    - `1.1` Tổng quan hệ thống (`1.1.1` Mô tả hệ thống · `1.1.2` Các tác nhân của hệ thống)
+    - `1.2` Phân tích yêu cầu chức năng (`1.2.1` Danh sách chức năng · `1.2.2` Sơ đồ Use Case · `1.2.3` Đặc tả Use Case)
+    - `1.3` Yêu cầu phi chức năng (thực thi, hiệu năng, an toàn, bảo mật, giao tiếp bên ngoài)
+    - `1.4` Cơ sở lý thuyết *(tối thiểu 10 trang cho phần cơ sở lý thuyết theo quy định)*
+    - `1.5` Phân tích, đánh giá các giải pháp và lựa chọn hướng tiếp cận
+  - **CHƯƠNG 2 THIẾT KẾ VÀ CÀI ĐẶT GIẢI PHÁP**
+    - `2.1` Kiến trúc tổng thể hệ thống
+    - `2.2` Sơ đồ phân rã chức năng
+    - `2.3` Thiết kế dữ liệu (mô tả dữ liệu, mô hình ERD, từ điển dữ liệu)
+    - `2.4` Thiết kế bảo mật, xác thực và phân quyền
+    - `2.5` Thiết kế các luồng xử lý và giải thuật cốt lõi (MIR Audio-to-MIDI, Chấm điểm 2 trục, RAG 4 lớp chống ảo giác, Lộ trình học thích ứng)
+    - `2.6` Đặc tả một số API tiêu biểu
+    - `2.7` Thiết kế giao diện và kết quả cài đặt
+  - **CHƯƠNG 3 KIỂM THỬ VÀ ĐÁNH GIÁ**
+    - `3.1` Giới thiệu kiểm thử (mục tiêu, phạm vi)
+    - `3.2` Kế hoạch kiểm thử
+    - `3.3` Quản lý kiểm thử (quá trình, môi trường)
+    - `3.4` Kịch bản kiểm thử
+    - `3.5` Các trường hợp kiểm thử
+    - `3.6` Đánh giá kiểm thử tự động & thực nghiệm AI (F1-Score MIR, RAG Có/Không RAG, Latency)
+    - `3.7` Kiểm thử hiệu năng (RAM/VRAM Pha 1 & Pha 2, tải API)
+    - `3.8` Đánh giá chung
+
+- **PHẦN III: KẾT LUẬN** *(không chia Chương; đánh mục trực tiếp `1` → `3`)*
+  - `1` Kết quả đạt được (`1.1` Về lý thuyết · `1.2` Về chương trình · `1.3` Về khả năng ứng dụng thực tiễn)
+  - `2` Hạn chế
+  - `3` Hướng phát triển
+
+- **TÀI LIỆU THAM KHẢO**
+- **PHỤ LỤC** *(đánh theo chữ cái `A, B, C...`, mục con `A.1, B.1, C.1`)*
+  - **PHỤ LỤC A HƯỚNG DẪN CÀI ĐẶT VÀ VẬN HÀNH**
+  - **PHỤ LỤC B GIAO DIỆN ỨNG DỤNG**
+  - **PHỤ LỤC C TÀI LIỆU KIỂM THỬ**
+
+---
+
+## 2. Quy tắc trình bày luận văn *(tham chiếu, có thể điều chỉnh theo GVHD)*
+
+- **Khổ giấy:** A4 (`210 × 297 mm`), hướng đứng (*Portrait*).
 - **Lề trang:** Top `2 cm`, Bottom `2 cm`, Left `3 cm`, Right `2 cm`.
 - **Bảng mã:** Unicode.
 - **Font chữ:** Times New Roman, kích thước mặc định `13`.
 - **Tiêu đề Chương:** Size `14`, **CHỮ IN HOA, ĐẬM**, canh giữa.
-- **Caption** cỡ chữ 12
 - **Dấu câu sau tiêu đề:** Sau các chương, mục và tiểu mục **không bỏ bất kỳ dấu chấm nào** (chấm `.`, chấm phẩy `;`, hai chấm `:`).
 - **Chế độ dãn dòng:** `1,2 lines`.
 - **Cách khoảng (Tab):** `1,25 cm`.
 - **Header và Footer:** `1,27 cm`.
-- **Dãn đoạn (Paragraph):** Trên (_Before_): `6pt`; dưới (_After_): `6pt`.
+- **Dãn đoạn (Paragraph):** Trên (*Before*): `6pt`; dưới (*After*): `6pt`.
 - **Đánh số trang:**
   - Đánh số ở **giữa trang** (cỡ chữ `13`).
   - **Không đánh số** trang bìa.
-  - Các trang trước Chương 1 (tóm tắt, lời cảm tạ, mục lục, danh sách bảng, danh sách hình, các từ viết tắt nếu có…) đánh số bằng **số La-mã chữ thường** (`i, ii, iii, iv, v,…`).
-  - Bắt đầu đánh số bằng **số Á-rập** (`1, 2, 3,…`) từ **Chương 1** đến hết phần tài liệu tham khảo và phụ lục.
+  - Các trang trước Phần I đánh số bằng **số La-mã chữ thường** (`i, ii, iii, iv, v,…`).
+  - Bắt đầu đánh số bằng **số Á-rập** (`1, 2, 3,…`) từ **Phần I** đến hết phần tài liệu tham khảo và phụ lục.
 - **Công thức:** Thụt vào `2 cm`.
+- **Tài liệu tham khảo:** Đánh số ngoặc vuông **`[1]`, `[2]`, `[3]`…** (`\begin{thebibliography}{99}` hỗ trợ `\cite{key}`), canh trái (`Left`, cỡ `13`):
+  - *Sách / Giáo trình:* `[1] Tác giả, *Tên giáo trình/sách*, Nhà xuất bản, Năm.`
+  - *Bài báo khoa học (IEEE):* `[2] P. Lewis et al., “Tên bài báo,” in *Tên hội nghị/tạp chí*, Năm. URL`
+  - *Tài liệu kỹ thuật / Web:* `[3] Tên tài liệu: Mô tả ngắn. URL (truy cập ngày DD/MM/YYYY)`
 - **Độ dày luận văn:** Tối thiểu `50 trang` và **tối đa `80 trang`** (không tính phụ lục).
 
 ### Bảng định dạng các đề mục
@@ -67,7 +116,7 @@ Luận văn tốt nghiệp là kết quả của toàn bộ nỗ lực trong su�
 
 ---
 
-## Tiêu chí chấm điểm Học phần CT553 (Tham chiếu từ `references/CT553.pdf`)
+## 3. Tiêu chí chấm điểm Học phần CT553 *(tham chiếu từ `references/CT553.pdf`)*
 
 > Đề cương chi tiết học phần **CT553 — Luận văn tốt nghiệp – Kỹ thuật phần mềm** (`15 tín chỉ`, `450 tiết`).
 
@@ -77,7 +126,7 @@ Luận văn tốt nghiệp là kết quả của toàn bộ nỗ lực trong su�
 | 1.1 | Hình thức | 0,5 | Đủ số trang (`50–80` trang không tính phụ lục), đủ mục, đúng quy định trình bày, TLTK phong phú, không lỗi chính tả |
 | 1.2 | Tóm tắt & Abstract | 0,25 | Tóm tắt súc tích và bản dịch tiếng Anh chuẩn xác |
 | 1.3 | Tổng quan | 0,5 | Rõ bài toán, phạm vi, kích thước đề tài, lịch sử giải quyết có trích dẫn, phương pháp nghiên cứu phù hợp |
-| 1.4 | Cơ sở lý thuyết | 0,25 | Lý thuyết kế thừa phù hợp, phục vụ trực tiếp giải pháp (Chương 2 tối thiểu `10` trang) |
+| 1.4 | Cơ sở lý thuyết | 0,25 | Lý thuyết kế thừa phù hợp, phục vụ trực tiếp giải pháp (tối thiểu `10` trang) |
 | 1.5 | Nội dung & kết quả nghiên cứu | **3,0** | Phân tích/thiết kế hợp lý, áp dụng đúng kỹ thuật phần mềm (yêu cầu, thiết kế, kiểm thử, quy trình), chứng minh rõ lợi ích giải pháp (mô hình hóa/thực nghiệm) |
 | **2** | **Sản phẩm / Chương trình Demo** | **4,0** | |
 | 2.1 | Chức năng | **3,0** | Cài đặt đầy đủ và đúng đắn so với yêu cầu ban đầu |

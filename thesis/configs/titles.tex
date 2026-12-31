@@ -1,7 +1,10 @@
 %! TEX root = ../main.tex
 % =========================================================================
-% ĐỊNH DẠNG CHƯƠNG, MỤC, TIỂU MỤC & CAPTION (Tham khảo theo GUIDE.md)
-% Quy tắc: KHÔNG đặt dấu chấm (., ;, :) sau số chương, mục và tiểu mục.
+% ĐỊNH DẠNG PHẦN, CHƯƠNG, MỤC, TIỂU MỤC & CAPTION (Theo GUIDE.md & mẫu K49)
+% Quy tắc:
+% - Chỉ PHẦN II mới chia CHƯƠNG 1, 2, 3.
+% - PHẦN I và PHẦN III đánh mục trực tiếp (1, 2, 2.1...) — không chia Chương.
+% - KHÔNG đặt dấu chấm (., ;, :) sau số chương, mục và tiểu mục.
 % =========================================================================
 \usepackage{titlesec}
 
@@ -17,7 +20,7 @@
 \@addtoreset{paragraph}{subsubsection}
 \makeatother
 
-% --- CHƯƠNG: Size 14pt, IN HOA, ĐẬM, canh giữa, không dấu hai chấm ---
+% --- CHƯƠNG: Size 14pt, IN HOA, ĐẬM, canh giữa ---
 \titleformat{\section}[block]
   {\centering\fontsize{14pt}{16.8pt}\selectfont\bfseries}
   {CHƯƠNG \thesection}
@@ -45,13 +48,13 @@
   {0.5em}
   {}
 
-% --- KHOẢNG CÁCH HEADING (Before 6pt / After 6pt đồng bộ đoạn văn) ---
+% --- KHOẢNG CÁCH HEADING ---
 \titlespacing*{\section}{0pt}{6pt}{6pt}
 \titlespacing*{\subsection}{0pt}{6pt}{6pt}
 \titlespacing*{\subsubsection}{0pt}{6pt}{6pt}
 \titlespacing*{\paragraph}{0pt}{6pt}{6pt}
 
-% --- HÌNH & BẢNG (GUIDE.md: Tên hình 12pt Bold Centered dưới hình; Tên bảng 12pt Bold Left trên bảng) ---
+% --- HÌNH & BẢNG (GUIDE.md: 12pt Italic; Tên bảng Left trên bảng; Tên hình Centered dưới hình) ---
 \renewcommand{\figurename}{Hình}
 \renewcommand{\tablename}{Bảng}
 
@@ -82,7 +85,7 @@
     singlelinecheck=false
 }
 
-% --- LỆNH TIÊU ĐỀ PHẦN ---
+% --- CHUYỂN CHẾ ĐỘ ĐÁNH SỐ CHO PHẦN / CHƯƠNG / PHỤ LỤC ---
 \newcommand{\ThesisPart}[1]{%
     \phantomsection
     \addcontentsline{toc}{section}{#1}%
@@ -90,6 +93,40 @@
         {\fontsize{14pt}{16.8pt}\selectfont\bfseries #1}
     \end{center}
     \vspace{4pt}
+}
+
+% Dùng cho PHẦN I (Giới thiệu) và PHẦN III (Kết luận): mục cấp 1 là 1, 2, 3...; cấp 2 là 2.1, 2.2...
+\newcommand{\EnablePartMode}{%
+    \setcounter{subsection}{0}%
+    \renewcommand{\thesubsection}{\arabic{subsection}}%
+    \renewcommand{\thesubsubsection}{\arabic{subsection}.\arabic{subsubsection}}%
+}
+
+% Dùng cho PHẦN II (Nội dung): khôi phục CHƯƠNG 1, 2, 3 và mục 1.1, 1.1.1...
+\newcommand{\EnableChapterMode}{%
+    \setcounter{section}{0}%
+    \renewcommand{\thesection}{\arabic{section}}%
+    \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}%
+    \renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}%
+    \titleformat{\section}[block]
+      {\centering\fontsize{14pt}{16.8pt}\selectfont\bfseries}
+      {CHƯƠNG \thesection}
+      {0.6em}
+      {\uppercase}%
+}
+
+% Dùng cho PHỤ LỤC: PHỤ LỤC A, B, C và mục A.1, B.1...
+\newcommand{\EnableAppendixMode}{%
+    \setcounter{section}{0}%
+    \renewcommand{\thesection}{\Alph{section}}%
+    \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}%
+    \renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}%
+    \addtocontents{toc}{\protect\renewcommand{\protect\cftsecpresnum}{PHỤ LỤC }}%
+    \titleformat{\section}[block]
+      {\centering\fontsize{14pt}{16.8pt}\selectfont\bfseries}
+      {PHỤ LỤC \thesection}
+      {0.6em}
+      {\uppercase}%
 }
 
 % --- SECTION* TỰ ĐỘNG ĐƯA VÀO MỤC LỤC & BOOKMARK PDF ---
