@@ -1,16 +1,18 @@
 %! TEX root = ../main.tex
-% --- CẤU HÌNH LỀ TRANG (Tham khảo chuẩn Luận văn KTPM ĐHCT) ---
-% Lề trái 3.5cm chừa đóng gáy (có thể đổi 3.0cm tùy yêu cầu GVHD).
+% =========================================================================
+% CẤU HÌNH TRANG, LỀ & HEADER/FOOTER (Tham khảo theo docs/thesis/GUIDE.md)
+% Khổ A4 Portrait | Lề: Top 2cm, Bottom 2cm, Left 3cm, Right 2cm
+% Header & Footer cách mép giấy: 1.27 cm | Số trang ở giữa, cỡ 13pt
+% =========================================================================
+
 \usepackage[a4paper,
     top=2.0cm,
     bottom=2.0cm,
-    left=3.5cm,
+    left=3.0cm,
     right=2.0cm,
     headheight=16pt,
-    headsep=0.5cm,
-    footskip=1.0cm,
-    includehead,
-    includefoot
+    headsep=0.35cm,
+    footskip=0.73cm
 ]{geometry}
 
 % --- KIỂU CỘT CĂN LỀ TOÀN CỤC CHO BẢNG ---
@@ -24,38 +26,31 @@
 \AtEndEnvironment{tabularx}{\vspace{0.3cm}}
 \setlength{\intextsep}{0.5cm plus 2pt minus 2pt}
 
-% --- HEADER / FOOTER THEO MẪU LUẬN VĂN ĐHCT ---
+% --- HEADER / FOOTER (Số trang ở giữa, cỡ chữ 13pt, không đánh số trang bìa) ---
 \usepackage{fancyhdr}
 
-% 1. Style cho phần mở đầu (La Mã: không header, chỉ có footer + đường kẻ trên)
 \fancypagestyle{frontmatter}{
     \fancyhf{}
-    \fancyfoot[L]{\small\itshape \StudentName\ -- \StudentId}
-    \fancyfoot[R]{\small Trang \thepage}
+    \fancyfoot[C]{\normalsize \thepage}
     \renewcommand{\headrulewidth}{0pt}
-    \renewcommand{\footrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0pt}
 }
 
-% 2. Style cho phần nội dung chính (Ả Rập: header phải in nghiêng tên đề tài, footer trái tên-MSSV, phải Trang X)
 \fancypagestyle{mainbody}{
     \fancyhf{}
-    \fancyhead[R]{\small\itshape \ThesisTitleShort}
-    \fancyfoot[L]{\small\itshape \StudentName\ -- \StudentId}
-    \fancyfoot[R]{\small Trang \thepage}
-    \renewcommand{\headrulewidth}{0.4pt}
-    \renewcommand{\footrulewidth}{0.4pt}
+    \fancyfoot[C]{\normalsize \thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
 }
-
-\pagestyle{mainbody}
 
 \fancypagestyle{plain}{
     \fancyhf{}
-    \fancyhead[R]{\small\itshape \ThesisTitleShort}
-    \fancyfoot[L]{\small\itshape \StudentName\ -- \StudentId}
-    \fancyfoot[R]{\small Trang \thepage}
-    \renewcommand{\headrulewidth}{0.4pt}
-    \renewcommand{\footrulewidth}{0.4pt}
+    \fancyfoot[C]{\normalsize \thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
 }
+
+\pagestyle{mainbody}
 
 % --- TỰ ĐỘNG THÊM VIỀN MẢNH CHO ẢNH TRONG MÔI TRƯỜNG FIGURE ---
 \makeatletter

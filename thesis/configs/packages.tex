@@ -1,11 +1,19 @@
 %! TEX root = ../main.tex
-% --- FONT & TIẾNG VIỆT ---
+% =========================================================================
+% GÓI THƯ VIỆN & ĐỊNH DẠNG CHUNG (Tham khảo theo docs/thesis/GUIDE.md)
+% Lưu ý: Các thông số bên dưới là cấu hình tham chiếu, có thể điều chỉnh sau.
+% =========================================================================
+
+% --- FONT & TIẾNG VIỆT (Unicode, Times New Roman 13pt) ---
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
 
-% --- TOÁN HỌC, HÌNH ẢNH, BẢNG ---
-\usepackage{amsmath}
+% --- TOÁN HỌC (Công thức thụt vào 2 cm theo GUIDE.md) ---
+\usepackage[fleqn]{amsmath}
 \usepackage{amssymb}
+\setlength{\mathindent}{2.0cm}
+
+% --- HÌNH ẢNH & BẢNG ---
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{placeins}
@@ -19,6 +27,15 @@
 \usepackage{caption}
 \usepackage{etoolbox}
 \usepackage[table]{xcolor}
+
+% Nội dung bảng size 12pt (theo bảng định dạng GUIDE.md)
+\AtBeginEnvironment{tabularx}{\fontsize{12pt}{14.4pt}\selectfont}
+\AtBeginEnvironment{longtable}{\fontsize{12pt}{14.4pt}\selectfont}
+
+% Chú thích bảng: size 10pt, Italic, canh trái, đặt dưới bảng
+\newcommand{\tablenote}[1]{%
+    \par\vspace{2pt}\noindent{\fontsize{10pt}{12pt}\selectfont\itshape #1}\par
+}
 
 % --- VẼ HÌNH & KHUNG BÌA ---
 \usepackage{tikz}
@@ -41,14 +58,17 @@
     captionpos=b
 }
 
-% --- CĂN LỀ & GIÃN DÒNG ---
+% --- CĂN LỀ, TAB & GIÃN DÒNG (GUIDE.md: 1.2 lines, tab 1.25 cm, parskip 6pt) ---
 \usepackage{indentfirst}
-\setlength{\parindent}{1cm}
+\setlength{\parindent}{1.25cm}
 \usepackage{setspace}
-\onehalfspacing
+\setstretch{1.2}
 \setlength{\parskip}{6pt}
 
-% --- DANH SÁCH (Cấp 1: dấu en-dash –, Cấp 2: dấu + theo mẫu luận văn ĐHCT) ---
+% Ghi chú cuối trang (footnote): size 11pt, Normal, Justified
+\renewcommand{\footnotesize}{\fontsize{11pt}{13.2pt}\selectfont}
+
+% --- DANH SÁCH ---
 \usepackage{enumitem}
 \setlist[itemize,1]{
     label=--,
