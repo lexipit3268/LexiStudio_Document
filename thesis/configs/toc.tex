@@ -1,0 +1,64 @@
+%! TEX root = ../main.tex
+\usepackage{tocloft}
+
+\setcounter{tocdepth}{3}
+
+% --- TIÊU ĐỀ MỤC LỤC, DANH MỤC HÌNH & BẢNG ---
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH}
+\renewcommand{\listtablename}{DANH MỤC BẢNG}
+
+\renewcommand{\cfttoctitlefont}{\hfill\LARGE\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\LARGE\bfseries}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\LARGE\bfseries}
+\renewcommand{\cftafterlottitle}{\hfill}
+
+\setlength{\cftbeforesecskip}{0.25em}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftfigleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cfttableader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftdotsep}{2}
+\renewcommand{\cftsecpagefont}{\normalfont}
+
+% Tiền tố "CHƯƠNG 1:" trong mục lục
+\renewcommand{\cftsecpresnum}{CHƯƠNG }
+\renewcommand{\cftsecaftersnum}{: }
+
+\cftsetindents{section}{0em}{5.8em}
+\cftsetindents{subsection}{1.0em}{2.0em}
+\cftsetindents{subsubsection}{1.6em}{2.6em}
+\cftsetindents{paragraph}{2.5em}{1.5em}
+\cftsetindents{figure}{0em}{4.0em}
+\cftsetindents{table}{0em}{2.5em}
+
+\makeatletter
+\newcommand{\cft@withdynamicnumberline}[1]{%
+    \begingroup
+    \renewcommand{\numberline}[1]{%
+        \@cftbsnum ##1\@cftasnum\hspace{0.5em}%
+    }%
+    #1%
+    \endgroup
+}
+\AtBeginDocument{%
+    \let\cft@orig@tableofcontents\tableofcontents
+    \renewcommand{\tableofcontents}{\cft@withdynamicnumberline{\cft@orig@tableofcontents}}%
+    \let\cft@orig@listoffigures\listoffigures
+    \renewcommand{\listoffigures}{\cft@withdynamicnumberline{\cft@orig@listoffigures}}%
+    \let\cft@orig@listoftables\listoftables
+    \renewcommand{\listoftables}{\cft@withdynamicnumberline{\cft@orig@listoftables}}%
+}
+\makeatother
+
+% --- HYPERREF ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue,
+    bookmarksnumbered=true,
+    pdftitle={\ThesisTitle},
+    pdfauthor={\StudentName}
+}

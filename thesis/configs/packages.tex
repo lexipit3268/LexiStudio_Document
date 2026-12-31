@@ -1,0 +1,76 @@
+%! TEX root = ../main.tex
+% --- FONT & TIẾNG VIỆT ---
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+% --- TOÁN HỌC, HÌNH ẢNH, BẢNG ---
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{caption}
+\usepackage{etoolbox}
+\usepackage[table]{xcolor}
+
+% --- VẼ HÌNH & KHUNG BÌA ---
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+% --- MÃ NGUỒN (Rust / TypeScript / Python) ---
+\usepackage{listings}
+\lstset{
+    basicstyle=\small\ttfamily,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    keywordstyle=\bfseries\color{blue!70!black},
+    commentstyle=\itshape\color{green!45!black},
+    stringstyle=\color{orange!60!black},
+    backgroundcolor=\color{gray!5},
+    tabsize=2,
+    showstringspaces=false,
+    captionpos=b
+}
+
+% --- CĂN LỀ & GIÃN DÒNG ---
+\usepackage{indentfirst}
+\setlength{\parindent}{1cm}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parskip}{6pt}
+
+% --- DANH SÁCH (Cấp 1: dấu en-dash –, Cấp 2: dấu + theo mẫu luận văn ĐHCT) ---
+\usepackage{enumitem}
+\setlist[itemize,1]{
+    label=--,
+    itemsep=2pt,
+    topsep=2pt,
+    leftmargin=1.4em
+}
+\setlist[itemize,2]{
+    label=+,
+    itemsep=1pt,
+    topsep=1pt,
+    leftmargin=1.6em
+}
+\setlist[enumerate]{
+    itemsep=2pt,
+    topsep=2pt,
+    leftmargin=1.6em
+}
+
+% --- URL & LIÊN KẾT PDF (khai báo hyperref cuối cùng) ---
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\hyphenpenalty=10000
+\exhyphenpenalty=10000

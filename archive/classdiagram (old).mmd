@@ -1,0 +1,151 @@
+classDiagram
+    direction TB
+
+    class User {
+        +UUID id PK
+        +String email UK
+        +String password_hash
+        +String full_name
+        +Enum role
+        +Enum status
+        +String default_voice_id
+        +String default_aspect_ratio
+        +Timestamp created_at
+        +Timestamp updated_at
+    }
+
+    class RefreshToken {
+        +UUID id PK
+        +UUID user_id FK
+        +String token_hash UK
+        +String device_name
+        +Timestamp expires_at
+        +Boolean is_revoked
+        +Timestamp created_at
+    }
+
+    class StyleManifest {
+        +UUID id PK
+        +UUID author_id FK
+        +String slug UK
+        +String name
+        +Enum category
+        +Enum approval_status
+        +String version
+        +JSONB yaml_metadata
+        +Text markdown_guide
+        +Boolean is_system_default
+        +Timestamp created_at
+        +Timestamp updated_at
+    }
+
+    class ShotRecipe {
+        +UUID id PK
+        +UUID created_by FK
+        +String slug UK
+        +String name
+        +String category
+        +Text markdown_guide
+        +Boolean is_active
+        +Timestamp created_at
+    }
+
+    class AudioAsset {
+        +UUID id PK
+        +UUID uploaded_by FK
+        +String name
+        +Enum asset_type
+        +Enum source_scope
+        +String file_url
+        +Int duration_ms
+        +String format
+        +Boolean is_active
+        +Timestamp created_at
+    }
+
+    class Project {
+        +UUID id PK
+        +UUID user_id FK
+        +UUID default_style_id FK
+        +UUID bgm_asset_id FK
+        +String title
+        +Text prompt
+        +Enum aspect_ratio
+        +Int fps
+        +Boolean captions_enabled
+        +JSONB timeline_metadata
+        +String schema_version
+        +Timestamp synced_at
+        +Timestamp created_at
+        +Timestamp updated_at
+    }
+
+    class Scene {
+        +UUID id PK
+        +UUID project_id FK
+        +UUID style_id FK
+        +UUID shot_recipe_id FK
+        +UUID parent_scene_id FK
+        +Int scene_index
+        +String voice_id
+        +Text display_text
+        +Text spoken_text
+        +Text visual_prompt
+        +Text generated_script
+        +Int duration_frames
+        +Int trim_start_frame
+        +Int trim_end_frame
+        +Enum status
+        +Int qa_retry_count
+        +Timestamp updated_at
+    }
+
+    class QaAuditLog {
+        +UUID id PK
+        +UUID scene_id FK
+        +UUID user_id FK
+        +String ai_provider
+        +String ai_model
+        +Int attempt_number
+        +Boolean passed
+        +Boolean sandbox_passed
+        +Boolean font_report_passed
+        +Boolean safe_zone_passed
+        +JSONB error_codes
+        +Int prompt_tokens
+        +Int completion_tokens
+        +Timestamp created_at
+    }
+
+    class RenderJob {
+        +UUID id PK
+        +UUID project_id FK
+        +UUID user_id FK
+        +Enum status
+        +Int total_frames
+        +Int render_duration_ms
+        +Float peak_ram_mb
+        +Float peak_vram_mb
+        +Float lufs_measured
+        +Text error_message
+        +Timestamp created_at
+        +Timestamp completed_at
+    }
+
+    User "1" --> "0..*" RefreshToken : sở hữu
+    User "1" --> "0..*" Project : tạo
+    User "1" --> "0..*" StyleManifest : tác giả
+    User "1" --> "0..*" ShotRecipe : quản lý
+    User "1" --> "0..*" AudioAsset : tải lên
+    User "1" --> "0..*" QaAuditLog : phát sinh
+    User "1" --> "0..*" RenderJob : thực thi
+
+    StyleManifest "1" --> "0..*" Project : phong cách mặc định
+    AudioAsset "0..1" <-- "0..*" Project : nhạc nền BGM
+    Project "1" *-- "1..*" Scene : gồm các phân cảnh
+    StyleManifest "1" --> "0..*" Scene : áp dụng cho
+    ShotRecipe "0..1" <-- "0..*" Scene : dùng góc máy
+    Scene "0..1" <-- "0..*" Scene : cắt không phá hủy từ
+
+    Scene "1" --> "0..*" QaAuditLog : lịch sử kiểm định
+    Project "1" --> "0..*" RenderJob : lịch sử xuất bản

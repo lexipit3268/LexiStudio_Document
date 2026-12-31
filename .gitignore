@@ -1,0 +1,41 @@
+# Large Media & Audio (keep local, do not commit)
+media/*.mp4
+*.mp3
+*.wav
+*.flac
+*.sf2
+*.sf3
+
+# LaTeX / XeLaTeX build artifacts
+thesis/*.aux
+thesis/*.lof
+thesis/*.lot
+thesis/*.toc
+thesis/*.out
+thesis/*.log
+thesis/*.fls
+thesis/*.fdb_latexmk
+thesis/*.synctex.gz
+thesis/*.bbl
+thesis/*.blg
+thesis/*.bcf
+thesis/*.run.xml
+thesis/*.idx
+thesis/*.ind
+thesis/*.ilg
+thesis/*.nav
+thesis/*.snm
+thesis/*.vrb
+thesis/*.xdv
+thesis/main.pdf
+
+# Draw.io, Logs & Temp Files
+*.bkp
+.$*.drawio*
+*.tmp
+*.log
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example

@@ -1,0 +1,243 @@
+classDiagram
+    direction TB
+
+    class User {
+        +UUID id PK
+        +String email UK
+        +String password_hash
+        +String full_name
+        +Enum role
+        +Enum status
+        +String skill_level
+        +Timestamp created_at
+    }
+
+    class RefreshToken {
+        +UUID id PK
+        +UUID user_id FK
+        +String token_hash UK
+        +String device_name
+        +Timestamp expires_at
+        +Boolean is_revoked
+    }
+
+    class Song {
+        +UUID id PK
+        +UUID owner_id FK
+        +String title
+        +String artist
+        +Enum visibility
+        +Enum approval_status
+        +Enum difficulty
+        +Float detected_bpm
+        +String detected_key
+        +Int duration_ms
+        +Boolean has_public_domain_license
+        +Timestamp synced_at
+        +Timestamp created_at
+    }
+
+    class TranscriptionJob {
+        +UUID id PK
+        +UUID song_id FK
+        +UUID user_id FK
+        +String stem_model
+        +String midi_model
+        +Enum preflight_status
+        +Enum transcription_target
+        +Enum status
+        +Int processing_ms
+        +Float peak_vram_mb
+        +Timestamp created_at
+    }
+
+    class MidiVersion {
+        +UUID id PK
+        +UUID song_id FK
+        +Int version_number
+        +String label
+        +JSONB midi_payload
+        +Int manual_edited_notes_count
+        +Int false_positive_edits
+        +Int octave_error_edits
+        +Int timing_jitter_edits
+        +Boolean is_verified
+        +Timestamp created_at
+    }
+
+    class PracticeSession {
+        +UUID id PK
+        +UUID user_id FK
+        +UUID song_id FK
+        +UUID midi_version_id FK
+        +Enum mode
+        +Enum input_source
+        +Float tempo_ratio
+        +Float accuracy_score
+        +Float avg_timing_offset_ms
+        +Int perfect_count
+        +Int early_late_count
+        +Int early_release_count
+        +Int overhold_count
+        +Int miss_count
+        +Timestamp created_at
+    }
+
+    class NoteErrorLog {
+        +UUID id PK
+        +UUID session_id FK
+        +Int bar_number
+        +Int expected_pitch
+        +Int played_pitch
+        +Float timing_offset_ms
+        +Int expected_duration_ms
+        +Int actual_hold_ms
+        +Float release_offset_ms
+        +Enum error_type
+    }
+
+    class MicroDrill {
+        +UUID id PK
+        +UUID user_id FK
+        +UUID session_id FK
+        +UUID song_id FK
+        +Int start_bar
+        +Int end_bar
+        +Float target_tempo_ratio
+        +Enum hand_focus
+        +Text rag_diagnosis
+        +JSONB cited_doc_ids
+        +Boolean abstention_fallback
+        +Enum user_feedback
+        +Boolean is_completed
+        +Timestamp created_at
+    }
+
+    class SkillProfile {
+        +UUID id PK
+        +UUID user_id FK
+        +String skill_topic
+        +Float mastery_score
+        +Int sample_count
+        +Timestamp updated_at
+    }
+
+    class OnboardingProfile {
+        +UUID id PK
+        +UUID user_id FK
+        +Enum level
+        +Enum goal
+        +Enum instrument_type
+        +Enum connection_mode
+        +Int daily_minutes
+        +Enum age_group
+        +Enum music_taste
+        +Timestamp updated_at
+    }
+
+    class LearningPathStep {
+        +UUID id PK
+        +UUID user_id FK
+        +UUID song_id FK
+        +Int step_number
+        +String focus_skill
+        +Int target_tempo_pct
+        +Enum status
+        +Timestamp updated_at
+    }
+
+    class RagKnowledgeDoc {
+        +UUID id PK
+        +UUID uploaded_by FK
+        +UUID reviewer_id FK
+        +UUID parent_chunk_id FK
+        +String title
+        +String topic
+        +String instrument
+        +Enum level
+        +String source_name
+        +String version
+        +Text content_chunk
+        +Vector embedding_vec
+        +Enum status
+        +Boolean is_verified
+        +Boolean is_active
+        +Timestamp created_at
+    }
+
+    class UserBookmark {
+        +UUID id PK
+        +UUID user_id FK
+        +UUID song_id FK
+        +Timestamp created_at
+    }
+
+    %% Could-Do: Subscription & Billing (ngoài Must-Have MVP)
+    class SubscriptionPlan {
+        +UUID id PK
+        +String code UK
+        +String name
+        +Int price_vnd
+        +Int duration_days
+        +JSONB features
+        +Boolean is_active
+    }
+
+    class UserSubscription {
+        +UUID id PK
+        +UUID user_id FK
+        +UUID plan_id FK
+        +Enum status
+        +Timestamp started_at
+        +Timestamp expires_at
+    }
+
+    class PaymentTransaction {
+        +UUID id PK
+        +UUID user_id FK
+        +UUID plan_id FK
+        +String order_code UK
+        +Int amount_vnd
+        +String provider
+        +Enum status
+        +Timestamp paid_at
+    }
+
+    class AiTelemetryLog {
+        +UUID id PK
+        +UUID user_id FK
+        +UUID song_id FK
+        +String pipeline_stage
+        +String model_name
+        +Int duration_ms
+        +Float edit_rate_pct
+        +Timestamp created_at
+    }
+
+    User "1" --> "0..*" RefreshToken : sở hữu
+    User "1" --> "0..*" Song : tạo / sở hữu
+    User "1" --> "0..*" TranscriptionJob : thực thi
+    User "1" --> "0..*" PracticeSession : luyện tập
+    User "1" --> "0..*" MicroDrill : nhận bài tập
+    User "1" --> "0..*" SkillProfile : hồ sơ kỹ năng
+    User "1" --> "0..1" OnboardingProfile : khảo sát đầu vào
+    User "1" --> "0..*" LearningPathStep : lộ trình học
+    User "1" --> "0..*" UserBookmark : yêu thích
+    User "1" --> "0..*" RagKnowledgeDoc : quản trị / duyệt
+    User "1" --> "0..*" UserSubscription : đăng ký
+    User "1" --> "0..*" PaymentTransaction : thanh toán
+    User "1" --> "0..*" AiTelemetryLog : báo cáo
+
+    SubscriptionPlan "1" --> "0..*" UserSubscription : áp dụng
+    SubscriptionPlan "1" --> "0..*" PaymentTransaction : gói mua
+
+    Song "1" --> "0..*" TranscriptionJob : chuyển âm
+    Song "1" *-- "1..*" MidiVersion : phiên bản MIDI
+    Song "1" --> "0..*" PracticeSession : được tập
+    Song "1" --> "0..*" MicroDrill : tạo bài tập từ
+    Song "1" --> "0..*" UserBookmark : được ghim
+
+    MidiVersion "1" --> "0..*" PracticeSession : dùng để chấm
+    PracticeSession "1" *-- "0..*" NoteErrorLog : chi tiết lỗi
+    PracticeSession "1" --> "0..*" MicroDrill : sinh ra
+    RagKnowledgeDoc "0..1" <-- "0..*" RagKnowledgeDoc : parent-child chunk

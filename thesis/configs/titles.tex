@@ -1,0 +1,112 @@
+%! TEX root = ../main.tex
+\usepackage{titlesec}
+
+% --- ĐỘ SÂU ĐÁNH SỐ (Đến cấp 4: a), b), c)...) ---
+\setcounter{secnumdepth}{4}
+
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}.}
+\renewcommand{\thesubsubsection}{\thesubsection\arabic{subsubsection}.}
+\renewcommand{\theparagraph}{\alph{paragraph})}
+
+\makeatletter
+\@addtoreset{subsection}{section}
+\@addtoreset{paragraph}{subsubsection}
+\makeatother
+
+% --- KIỂU CHỮ CÁC CẤP HEADING (Theo mẫu Luận văn KTPM ĐHCT) ---
+% Chương: căn giữa, in hoa đậm
+\titleformat{\section}[block]
+  {\centering\Large\bfseries}
+  {CHƯƠNG \thesection:}
+  {0.5em}
+  {\uppercase}
+
+% Cấp 2 (1.1. Tiêu đề): in đậm
+\titleformat{\subsection}
+  {\normalsize\bfseries}
+  {\thesubsection}
+  {0.45em}
+  {}
+
+% Cấp 3 (1.1.1. Tiêu đề): in đậm nghiêng (giống luận văn mẫu K49)
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\itshape}
+  {\thesubsubsection}
+  {0.45em}
+  {}
+
+% Cấp 4 (a) Tiêu đề): in đậm
+\titleformat{\paragraph}
+  {\normalfont\bfseries}
+  {\theparagraph}
+  {0.45em}
+  {}
+
+% --- KHOẢNG CÁCH HEADING ---
+\titlespacing*{\section}
+  {0pt}{1.4ex plus 0.4ex minus 0.2ex}{0.8ex plus 0.2ex}
+\titlespacing*{\subsection}
+  {0pt}{1.2ex plus 0.3ex minus 0.2ex}{0.4ex plus 0.2ex}
+\titlespacing*{\subsubsection}
+  {0pt}{1.0ex plus 0.3ex minus 0.1ex}{0.3ex plus 0.1ex}
+\titlespacing*{\paragraph}
+  {0pt}{0.8ex plus 0.2ex minus 0.1ex}{0.2ex plus 0.1ex}
+
+% --- ĐÁNH SỐ HÌNH & BẢNG THEO CHƯƠNG (1.1, 1.2...) ---
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\makeatletter
+\@addtoreset{figure}{section}
+\@addtoreset{table}{section}
+\makeatother
+
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\renewcommand{\thetable}{\thesection.\arabic{table}}
+
+% Hình: caption in nghiêng, căn giữa (đồng bộ mẫu K49)
+\captionsetup[figure]{
+    labelfont={it},
+    textfont={it},
+    labelsep=colon,
+    skip=6pt,
+    justification=centering
+}
+
+% Bảng: caption đặt trên bảng, đậm nhãn
+\captionsetup[table]{
+    position=top,
+    labelfont={bf},
+    textfont={normalfont},
+    labelsep=colon,
+    skip=6pt,
+    justification=raggedright,
+    singlelinecheck=false
+}
+
+% --- LỆNH TIÊU ĐỀ PHẦN (PHẦN I: GIỚI THIỆU / PHẦN II: NỘI DUNG / PHẦN III: KẾT LUẬN) ---
+\newcommand{\ThesisPart}[1]{%
+    \phantomsection
+    \addcontentsline{toc}{section}{#1}%
+    \begin{center}
+        {\Large\bfseries #1}
+    \end{center}
+    \vspace{0.4em}
+}
+
+% --- SECTION* TỰ ĐỘNG ĐƯA VÀO MỤC LỤC & BOOKMARK PDF ---
+\let\oldsection\section
+\RenewDocumentCommand{\section}{s o m}{%
+  \IfBooleanTF{#1}
+    {%
+      \phantomsection
+      \oldsection*{#3}%
+      \addcontentsline{toc}{section}{#3}%
+    }
+    {%
+      \IfValueTF{#2}
+        {\oldsection[#2]{#3}}
+        {\oldsection{#3}}%
+    }%
+}

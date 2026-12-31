@@ -1,0 +1,38 @@
+%! TEX root = ../main.tex
+\begin{titlepage}
+    \centering
+
+    % Khung viền kép màu đen chuẩn mẫu Luận văn KTPM ĐHCT (Bìa phụ LV-02)
+    \begin{tikzpicture}[remember picture, overlay]
+        \coordinate (NW) at ($(current page.north west) + (2.5cm, -1.5cm)$);
+        \coordinate (SE) at ($(current page.south east) + (-1.5cm, 1.5cm)$);
+        \draw[line width=1.6pt] (NW) rectangle (SE);
+        \draw[line width=0.6pt]
+            ($(NW) + (0.14cm, -0.14cm)$) rectangle ($(SE) + (-0.14cm, 0.14cm)$);
+    \end{tikzpicture}
+
+    \vspace*{0.6cm}
+    {\bfseries\large \UniversityName}\\[4pt]
+    {\bfseries\large \SchoolName}\\[4pt]
+    {\bfseries\large \FacultyName}\\[0.8cm]
+
+    \includegraphics[width=3.4cm]{images/CTU_logo.png}\\[0.7cm]
+
+    {\bfseries\Large \ReportType}\\[4pt]
+    {\bfseries\large \MajorName}\\[1.0cm]
+
+    {\large\itshape Đề tài}\\[8pt]
+    {\large\bfseries \ThesisTitleUpper}\\[10pt]
+    {\normalsize\bfseries \ThesisTitleENUpper}\\[1.4cm]
+
+    \begin{tabular}{C{6.8cm} C{6.8cm}}
+        \textbf{Người hướng dẫn} & \textbf{Sinh viên thực hiện} \\[6pt]
+        \AdvisorName & \StudentName \\[4pt]
+                     & Mã số: \StudentId \\[4pt]
+                     & Khóa: \StudentCourse \\
+    \end{tabular}
+
+    \vfill
+    {\bfseries \ThesisLocation, \ThesisMonthYear}
+    \vspace{1.2cm}
+\end{titlepage}

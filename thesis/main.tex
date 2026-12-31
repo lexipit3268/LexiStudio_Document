@@ -1,0 +1,92 @@
+%! TEX program = xelatex
+\documentclass[a4paper]{article}
+\usepackage[fontsize=13pt]{scrextend}
+
+% --- CẤU HÌNH CHUNG & THÔNG TIN ĐỀ TÀI ---
+\input{configs/meta.tex}
+\input{configs/packages.tex}
+\input{configs/layout.tex}
+\input{configs/titles.tex}
+\input{configs/toc.tex}
+
+\begin{document}
+
+% --- BÌA CHÍNH (LV-01) & BÌA PHỤ (LV-02) ---
+\input{chapters/cover.tex}
+\clearpage
+
+\input{chapters/cover_sub.tex}
+\clearpage
+
+% --- PHẦN MỞ ĐẦU (Đánh số La Mã: i, ii, iii... — Không header, chỉ có footer) ---
+\pagenumbering{roman}
+\pagestyle{frontmatter}
+
+\input{chapters/00_revision_confirm.tex}
+\clearpage
+
+\input{chapters/00_thanks.tex}
+\clearpage
+
+\input{chapters/00_commitment.tex}
+\clearpage
+
+\input{chapters/00_advisor_review.tex}
+\clearpage
+
+\input{chapters/00_council_review.tex}
+\clearpage
+
+% Mục lục
+\phantomsection
+\addcontentsline{toc}{section}{MỤC LỤC}
+\tableofcontents
+\clearpage
+
+% Danh mục bảng (đặt trước Danh mục hình giống luận văn mẫu K49)
+\phantomsection
+\addcontentsline{toc}{section}{DANH MỤC BẢNG}
+\listoftables
+\clearpage
+
+% Danh mục hình
+\phantomsection
+\addcontentsline{toc}{section}{DANH MỤC HÌNH}
+\listoffigures
+\clearpage
+
+% Ký hiệu và thuật ngữ viết tắt
+\input{chapters/00_abbreviations.tex}
+\clearpage
+
+% Tóm lược & Abstract
+\input{chapters/00_summary.tex}
+\clearpage
+
+% --- PHẦN NỘI DUNG CHÍNH (Đánh số Ả Rập: 1, 2, 3... — Bật header tên đề tài) ---
+\pagenumbering{arabic}
+\pagestyle{mainbody}
+
+\ThesisPart{PHẦN I: GIỚI THIỆU}
+\input{chapters/01_overview.tex}
+\clearpage
+
+\ThesisPart{PHẦN II: NỘI DUNG}
+\input{chapters/02_theory.tex}
+\clearpage
+
+\input{chapters/03_research_results.tex}
+\clearpage
+
+\ThesisPart{PHẦN III: KẾT LUẬN}
+\input{chapters/conclusion.tex}
+\clearpage
+
+% Tài liệu tham khảo
+\input{chapters/reference.tex}
+\clearpage
+
+% Phụ lục
+\input{chapters/appendix.tex}
+
+\end{document}

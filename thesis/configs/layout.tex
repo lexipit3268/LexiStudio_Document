@@ -1,0 +1,70 @@
+%! TEX root = ../main.tex
+% --- CẤU HÌNH LỀ TRANG (Tham khảo chuẩn Luận văn KTPM ĐHCT) ---
+% Lề trái 3.5cm chừa đóng gáy (có thể đổi 3.0cm tùy yêu cầu GVHD).
+\usepackage[a4paper,
+    top=2.0cm,
+    bottom=2.0cm,
+    left=3.5cm,
+    right=2.0cm,
+    headheight=16pt,
+    headsep=0.5cm,
+    footskip=1.0cm,
+    includehead,
+    includefoot
+]{geometry}
+
+% --- KIỂU CỘT CĂN LỀ TOÀN CỤC CHO BẢNG ---
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\AtBeginEnvironment{tabularx}{\vspace{0.3cm}}
+\AtEndEnvironment{tabularx}{\vspace{0.3cm}}
+\setlength{\intextsep}{0.5cm plus 2pt minus 2pt}
+
+% --- HEADER / FOOTER THEO MẪU LUẬN VĂN ĐHCT ---
+\usepackage{fancyhdr}
+
+% 1. Style cho phần mở đầu (La Mã: không header, chỉ có footer + đường kẻ trên)
+\fancypagestyle{frontmatter}{
+    \fancyhf{}
+    \fancyfoot[L]{\small\itshape \StudentName\ -- \StudentId}
+    \fancyfoot[R]{\small Trang \thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+}
+
+% 2. Style cho phần nội dung chính (Ả Rập: header phải in nghiêng tên đề tài, footer trái tên-MSSV, phải Trang X)
+\fancypagestyle{mainbody}{
+    \fancyhf{}
+    \fancyhead[R]{\small\itshape \ThesisTitleShort}
+    \fancyfoot[L]{\small\itshape \StudentName\ -- \StudentId}
+    \fancyfoot[R]{\small Trang \thepage}
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\pagestyle{mainbody}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyhead[R]{\small\itshape \ThesisTitleShort}
+    \fancyfoot[L]{\small\itshape \StudentName\ -- \StudentId}
+    \fancyfoot[R]{\small Trang \thepage}
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+}
+
+% --- TỰ ĐỘNG THÊM VIỀN MẢNH CHO ẢNH TRONG MÔI TRƯỜNG FIGURE ---
+\makeatletter
+\AtBeginEnvironment{figure}{%
+    \let\orig@includegraphics\includegraphics
+    \RenewDocumentCommand{\includegraphics}{O{} m}{%
+        \setlength{\fboxsep}{0pt}%
+        \setlength{\fboxrule}{0.5pt}%
+        \fbox{\orig@includegraphics[#1]{#2}}%
+    }%
+}
+\makeatother
