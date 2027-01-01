@@ -24,12 +24,15 @@ source: /product-spec (Nhóm 5) + /spec-review + Hướng 2+ chốt phạm vi
 
 ## 2. Nhập Audio, Pre-Flight Gate & Biên tập MIDI (`BR-MIR`)
 
-- **BR-MIR-01 (Giới hạn đầu vào):** File audio nhập hỗ trợ `.mp3`, `.wav`, `.ogg`, `.flac`; dung lượng tối đa **50 MB** và thời lượng tối đa **15 phút**. File vượt ngưỡng bị từ chối ngay trước khi khởi chạy AI Sidecar.
+- **BR-MIR-01 (Giới hạn & Miền âm thanh đầu vào):** File audio nhập hỗ trợ `.mp3`, `.wav`, `.ogg`, `.flac`; dung lượng tối đa **50 MB** và thời lượng tối đa **15 phút** (file vượt ngưỡng bị từ chối ngay trước khi khởi chạy AI Sidecar).
+  - *Miền đầu vào hỗ trợ tốt:* Bản thu Piano/Keyboard độc tấu, bản nhạc nhiều nhạc cụ (Pop/Ballad/Acoustic) có phần đệm hòa âm hoặc giọng hát rõ, và bản thu chỉ có giọng hát (Acapella/Vocal — chuyển sang chế độ đơn âm).
+  - *Miền ngoài phạm vi (cảnh báo, không cam kết độ chính xác):* File chỉ có tiếng nói chuyện (podcast/thoại), tạp âm môi trường, chỉ có bộ gõ/trống không cao độ, hoặc bản thu live rè/méo tiếng (clipping), vang quá dày (reverb nặng) hay nhạc dày đặc chồng chéo tần số.
 - **BR-MIR-02 (Hàng đợi tuần tự chống tràn VRAM):** Tại một thời điểm trên máy người dùng chỉ chạy tối đa **1 tiến trình `ai-sidecar` (`running`)**; các yêu cầu thêm vào phải xếp hàng (`queued`). Sau khi chuyển sang `completed`, `failed` hoặc `cancelled`, tiến trình AI phải thoát ngay để giải phóng VRAM về `0 MB`.
 - **BR-MIR-03 (Hủy giữa chừng):** Nếu `USER` hủy job ở trạng thái `queued` hoặc `running`, hệ thống phải dừng (kill) tiến trình con, xóa toàn bộ file stem tạm và chuyển trạng thái job sang `cancelled`.
-- **BR-MIR-04 (Audio Pre-Flight Gate):** Sau khi tách stem, hệ thống bắt buộc kiểm định năng lượng RMS & tỷ lệ hài âm/gõ (*HPR*):
+- **BR-MIR-04 (Audio Pre-Flight Gate & Lọc nhiễu 4 lớp Pha 1):** Trước khi tách stem, file audio được chuẩn hóa tần số lấy mẫu (`44.1 kHz` cho tách stem, `22.05 kHz` mono cho nhận dạng nốt) và biên độ. Sau khi tách stem bằng `HTDemucs v4`, hệ thống bắt buộc kiểm định năng lượng RMS & tỷ lệ hài âm/gõ (*HPR*):
   - Nếu `preflight_status = vocal_only`: cảnh báo không có đệm Piano và đề xuất chuyển `transcription_target = vocal_melody` (đơn âm tay phải).
   - Nếu `preflight_status = low_pitch_confidence`: hiển thị cảnh báo độ tin cậy thấp trước khi cho người dùng quyết định tiếp tục hay hủy.
+  - Sau khi `Basic Pitch ONNX` suy luận với ngưỡng `onset_threshold` / `frame_threshold` để giảm nốt ma (*ghost notes*), hệ thống hỗ trợ lọc nốt rác siêu ngắn (`< 120 ms` ở *Easy Filter*), lượng tử hóa (*Quantize*) và cho phép người dùng xóa/sửa tay trực tiếp trên Piano Roll (*Human-in-the-Loop*).
 - **BR-MIR-05 (Bảo toàn Local-First):** File audio gốc và các file stem `.wav` chỉ lưu cục bộ trên máy người dùng, tuyệt đối không tải lên máy chủ khi đồng bộ dự án.
 - **BR-MIR-06 (Lịch sử phiên bản & Active Learning):** Mỗi lần `USER` chốt bản `Verified` trên Piano Roll sẽ tạo một bản ghi `MidiVersion` mới (không ghi đè bản `v1 AI Draft`) và tự động tính thống kê chênh lệch (*false positive*, *octave error*, *timing jitter*, *edit_rate_pct*).
 - **BR-MIR-07 (Luồng đóng góp, Metadata 2 lớp, Snapshot & Rút bài):**
@@ -76,7 +79,7 @@ stateDiagram-v2
 - **BR-PRAC-02 (Chấm điểm 2 trục ở Play-Along):**
   - *Trục 1 (`NoteOn`):* `|Δonset| ≤ 45 ms` → `perfect`; `45 ms < |Δonset| ≤ 110 ms` → `early` (`< 0`) hoặc `late` (`> 0`); sai phím → `wrong_note`; quá `+110 ms` chưa bấm → `miss`.
   - *Trục 2 (`NoteOff` cho nốt kéo dài `expected_duration_ms ≥ 450 ms`):* nếu `actual_hold_ms / expected_duration_ms < 0.65` và Sustain Pedal (`CC64`) không bật → ghi nhận `early_release`; nếu `release_offset_ms > +250 ms` → ghi nhận `overhold`.
-- **BR-PRAC-03 (Chấm điểm qua Microphone):** Khi `input_source = mic`, hệ thống chỉ chấm giai điệu đơn âm (không yêu cầu bấm đồng thời hợp âm đa âm).
+- **BR-PRAC-03 (Chấm điểm & Lọc nhiễu qua Microphone):** Khi `input_source = mic`, luồng tín hiệu đi qua chuỗi lọc nhiễu thời gian thực gồm **Noise Gate** (ngưỡng RMS loại tạp âm nền phòng), **Bandpass Filter** (`~80 Hz – 4.2 kHz` cắt tiếng ù trầm và rít cao ngoài dải nốt), và thuật toán ước lượng cao độ `YIN/MPM` có kiểm tra độ tin cậy chu kỳ (*periodicity confidence*) kèm ổn định khung (*debounce*). Hệ thống chỉ chấm giai điệu đơn âm qua Microphone (không yêu cầu bấm đồng thời hợp âm đa âm).
 - **BR-PRAC-04 (Giao dịch lưu phiên tập & Chế độ Offline):** Luyện tập và chấm điểm luôn hoạt động 100% offline. Khi kết thúc phiên tập, việc lưu `PracticeSession`, danh sách `NoteErrorLog` và cập nhật `SkillProfile` phải thực hiện nguyên tử (atomic) ở cục bộ trước; nếu đang mất mạng hoặc lỗi máy chủ, bản ghi được xếp vào hàng đợi đồng bộ cục bộ để tự đồng bộ lại khi có mạng mà không làm mất kết quả tập.
 
 ---

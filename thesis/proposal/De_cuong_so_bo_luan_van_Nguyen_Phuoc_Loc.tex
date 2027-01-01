@@ -1,0 +1,242 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper]{article}
+
+% ==============================================================================
+% CẤU HÌNH TRÌNH BÀY ĐỀ CƯƠNG SƠ BỘ LUẬN VĂN TỐT NGHIỆP (CHUẨN ĐHCT)
+% ==============================================================================
+\usepackage{geometry}
+\geometry{
+  a4paper,
+  top=2cm,
+  bottom=2cm,
+  left=3cm,
+  right=2cm,
+  footskip=1cm
+}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+\renewcommand{\normalsize}{\fontsize{13pt}{15.6pt}\selectfont}
+\normalsize
+
+\usepackage{polyglossia}
+\setmainlanguage{vietnamese}
+
+\usepackage{setspace}
+\setstretch{1.18}
+
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{4pt}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+% Màu nền hàng tiêu đề bảng khớp mẫu luận văn K49 (#D9E2F3)
+\definecolor{ctuTableHeader}{HTML}{D9E2F3}
+
+% Định dạng tên bảng: 12pt Bold Italic, căn trái phía trên bảng
+\DeclareCaptionFont{cap12bi}{\fontsize{12pt}{14.4pt}\selectfont\bfseries\itshape}
+\captionsetup[table]{
+  position=top,
+  font={cap12bi},
+  labelsep=colon,
+  skip=4pt,
+  justification=raggedright,
+  singlelinecheck=false
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=black,
+  citecolor=black,
+  pdftitle={De cuong so bo luan van tot nghiep - Nguyen Phuoc Loc},
+  pdfauthor={Nguyen Phuoc Loc - B2303828}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\fontsize{13pt}{15.6pt}\selectfont\thepage}
+
+% Không dùng dấu * ở \titlespacing để đoạn đầu sau tiêu đề vẫn thụt đầu dòng đều 1.25cm
+\titleformat{\section}
+  {\fontsize{13pt}{15.6pt}\selectfont\bfseries\MakeUppercase}
+  {\thesection.}{0.5em}{}
+\titlespacing{\section}{0pt}{10pt}{4pt}
+
+\titleformat{\subsection}
+  {\fontsize{13pt}{15.6pt}\selectfont\bfseries}
+  {\thesubsection.}{0.5em}{}
+\titlespacing{\subsection}{0pt}{7pt}{3pt}
+
+\setlist[itemize]{leftmargin=1.4cm, itemsep=2pt, topsep=2pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.4cm, itemsep=2pt, topsep=2pt, parsep=0pt}
+
+\emergencystretch=1.5em
+
+\begin{document}
+
+% ==============================================================================
+% PHẦN ĐẦU ĐỀ CƯƠNG SƠ BỘ
+% ==============================================================================
+\begin{center}
+  {\fontsize{14pt}{17pt}\selectfont\bfseries ĐỀ CƯƠNG SƠ BỘ LUẬN VĂN TỐT NGHIỆP}\\[6pt]
+\end{center}
+
+\noindent
+\begin{tabular}{@{}p{5.1cm}@{}p{\dimexpr\textwidth-5.1cm\relax}@{}}
+  \textbf{Tên đề tài:} & \textbf{Xây dựng hệ thống hỗ trợ luyện tập nhạc cụ ứng dụng AI chuyển đổi âm thanh sang MIDI và tư vấn cá nhân hóa dựa trên RAG} \\[3pt]
+  \textbf{Tên tiếng Anh:} & Building an Instrument Practice Support System Applying AI Audio-to-MIDI Transcription and RAG-Based Personalized Coaching \\[3pt]
+  \textbf{Sinh viên thực hiện:} & Nguyễn Phước Lộc \quad -- \quad MSSV: B2303828 \\[3pt]
+  \textbf{Ngành học:} & Kỹ thuật phần mềm -- Khóa 49 \\[3pt]
+  \textbf{Giảng viên hướng dẫn:} & TS. Trương Xuân Việt \\
+\end{tabular}
+
+\vspace{4pt}
+\noindent\rule{\textwidth}{0.6pt}
+\vspace{2pt}
+
+% ==============================================================================
+% MỤC 1: LÝ DO CHỌN ĐỀ TÀI
+% ==============================================================================
+\section{Lý do chọn đề tài}
+
+Người tự học đàn Piano và Keyboard thường muốn tập trực tiếp trên những bản nhạc yêu thích thay vì chỉ luyện theo bài mẫu trong giáo trình. Tuy nhiên, phần lớn người học chỉ có file âm thanh (.mp3 hoặc .wav) mà không có bản MIDI chuẩn để tập theo. Để tự tạo học liệu, họ phải thao tác qua nhiều phần mềm rời rạc: tách nhạc cụ, bóc nốt sang MIDI, dọn nốt nhiễu rồi mới đưa vào ứng dụng luyện phím. Các dịch vụ chuyển âm trực tuyến giúp rút gọn bước này nhưng lại phát sinh chi phí GPU máy chủ và rủi ro bản quyền khi tải nhạc cá nhân lên đám mây. Trong khi đó, các ứng dụng luyện đàn phổ biến bị giới hạn trong kho bài có sẵn; khi người chơi đánh sai, phần mềm chủ yếu báo đỏ vị trí nốt mà chưa phân tích nguyên nhân kỹ thuật nằm ở nhịp nhấn hay độ dài giữ phím.
+
+Đề tài này được đề xuất nhằm giải quyết đồng thời hai khoảng trống trên. Hệ thống đặt trọng tâm vào vòng lặp luyện tập thời gian thực, chấm điểm định lượng và tư vấn sửa lỗi cá nhân hóa dựa trên cơ sở tri thức nhạc lý có kiểm duyệt (RAG -- Retrieval-Augmented Generation), kết hợp mô-đun chuyển đổi âm thanh sang MIDI chạy cục bộ ngay trên máy người dùng để mở rộng nguồn bài tập không phụ thuộc máy chủ GPU.
+
+% ==============================================================================
+% MỤC 2: MỤC TIÊU, ĐỐI TƯỢNG VÀ PHẠM VI ĐỀ TÀI
+% ==============================================================================
+\section{Mục tiêu, đối tượng và phạm vi đề tài}
+
+Mục tiêu chung của đề tài là xây dựng hệ thống hỗ trợ tự học và luyện tập đàn Piano và Keyboard, cho phép chuyển đổi file âm thanh cá nhân sang MIDI ngay trên máy tính, thực hành ngoại tuyến theo thời gian thực với nhiều loại thiết bị đầu vào và nhận phân tích sửa lỗi cá nhân hóa từ huấn luyện viên AI. Các mục tiêu cụ thể gồm:
+\begin{itemize}
+  \item Thiết kế kiến trúc lai Local-First tách cứng giai đoạn xử lý AI nặng với giai đoạn luyện tập thời gian thực, đảm bảo giải phóng bộ nhớ đồ họa (VRAM) sau khi tách nốt và giữ file âm thanh cá nhân tại máy người dùng.
+  \item Xây dựng bộ máy luyện tập ngoại tuyến với giao diện nốt rơi (Falling Notes), hỗ trợ đồng nhất đàn MIDI (USB/Bluetooth), bàn phím máy tính và Microphone đơn âm, kèm chấm điểm hai trục theo thời điểm nhấn phím và độ dài giữ phím.
+  \item Xây dựng huấn luyện viên AI ứng dụng RAG cho hai thời điểm trước và sau khi luyện tập, tích hợp bốn lớp kiểm soát chống ảo giác và cơ chế sinh vòng lặp tập đoạn yếu (Micro-Drill).
+  \item Xây dựng trang quản trị (Web Admin) để duyệt bài mẫu thuộc phạm vi công cộng (Public Domain), quản lý kho tri thức nhạc lý RAG, theo dõi tỷ lệ chỉnh sửa MIDI của người dùng và lưu nhật ký kiểm toán thao tác quản trị (chỉ ghi thêm).
+\end{itemize}
+
+Về đối tượng và phạm vi, hệ thống phục vụ hai vai trò là người dùng cuối (người tự học đàn và người làm nhạc cần bóc MIDI) và quản trị viên. Phiên bản luận văn triển khai ứng dụng máy tính trên Windows, Web Admin, hỗ trợ song ngữ Việt -- Anh, đồng bộ dữ liệu nhẹ khi có mạng và hỗ trợ đàn MIDI nhiều kích cỡ (25 đến 88 phím). Đề tài chủ động không làm chuyển đổi tự động sang bản nhạc khuông cổ điển (Staff Sheet Music) hay nhận dạng ảnh bản nhạc (OMR), không làm khóa học video, thanh toán trực tuyến, mạng xã hội, ứng dụng di động, chấm hợp âm đa âm qua Microphone và plugin VST3.
+
+% ==============================================================================
+% MỤC 3: ĐẶC TẢ ĐẦU VÀO, XỬ LÝ NHIỄU VÀ LUỒNG NGHIỆP VỤ
+% ==============================================================================
+\section{Đặc tả đầu vào, xử lý nhiễu và luồng nghiệp vụ}
+
+\subsection{Đặc tả đầu vào và cơ chế xử lý nhiễu}
+
+Hệ thống tiếp nhận hai nhóm đầu vào tương ứng với hai pha vận hành. Ở Pha 1 (tạo học liệu ngoại tuyến), đầu vào là file âm thanh cá nhân (.mp3, .wav, .ogg, .flac, giới hạn tối đa 50 MB và 15 phút) hoặc bài MIDI chuẩn có sẵn trong kho hệ thống. Miền âm thanh được hỗ trợ tốt gồm bản thu Piano/Keyboard độc tấu, bản nhạc nhiều nhạc cụ (Pop, Ballad, Acoustic) có phần đệm hòa âm hoặc giọng hát rõ, và bản thu chỉ có giọng hát (Acapella, chuyển sang trích xuất giai điệu đơn âm). Các file chỉ có tiếng nói chuyện (podcast), tạp âm môi trường, chỉ có bộ gõ/trống không cao độ hoặc bản thu live bị rè vỡ tiếng (clipping), vang quá dày sẽ được hệ thống cảnh báo thay vì cam kết độ chính xác. Ở Pha 2 (luyện tập thời gian thực), đầu vào là tín hiệu số từ đàn MIDI, bàn phím máy tính hoặc âm thanh thu qua Microphone.
+
+Để hạn chế sai số do tạp âm, hệ thống xử lý nhiễu theo hai tầng tách biệt. Với file âm thanh ở Pha 1, tín hiệu đi qua bốn bước nối tiếp: (1) chuẩn hóa tần số lấy mẫu (44,1 kHz cho tách stem, 22,05 kHz mono cho nhận dạng nốt) và biên độ; (2) tách riêng nguồn nhạc cụ bằng HTDemucs v4 để loại bỏ trống, bass và giọng hát khỏi phần đệm; (3) lọc kiểm định qua Audio Pre-Flight Gate (librosa đo năng lượng RMS và tỷ lệ hài âm/gõ HPR) nhằm chặn sớm các nguồn toàn nhiễu hoặc bộ gõ; (4) lọc hậu kỳ trên kết quả Basic Pitch ONNX bằng ngưỡng tin cậy khởi phát/khung để giảm nốt ma, cắt nốt rác siêu ngắn dưới 120 ms ở chế độ Easy Filter, lượng tử hóa nhịp (Quantize) và cho phép người dùng dọn tay trên Piano Roll. Với Microphone ở Pha 2, luồng âm thanh đi qua Noise Gate (ngưỡng RMS loại tiếng ồn nền phòng), bộ lọc băng thông Bandpass (khoảng 80 Hz đến 4,2 kHz) và kiểm tra độ tin cậy chu kỳ kèm ổn định khung (debounce) trong thuật toán YIN/MPM, đồng thời chỉ chấm giai điệu đơn âm.
+
+\subsection{Luồng nghiệp vụ bốn giai đoạn}
+
+Hệ thống tổ chức mỗi bài hát như một không gian luyện tập độc lập (Practice Workspace), cho phép người dùng tập song song nhiều bài thay vì bị khóa theo lộ trình tuyến tính:
+
+\begin{enumerate}
+  \item Khảo sát đầu vào và gợi ý bài tập: Khi đăng nhập lần đầu bằng Email hoặc Google OAuth, người dùng trả lời năm nhóm câu hỏi (trình độ, mục tiêu, nhạc cụ và số phím, cách kết nối, gu nhạc) để khởi tạo hồ sơ kỹ năng động. Trang chủ hiển thị các bài đang luyện dở và gợi ý bài từ kho chuẩn dựa trên năm tham số: độ khó, kỹ năng yếu, gu nhạc, số phím tương thích và thời lượng hoặc tốc độ (BPM).
+  \item Chuẩn hóa và biên tập học liệu cục bộ (Pha 1): Khi nhập file âm thanh hợp lệ, ứng dụng chạy tiến trình AI cục bộ theo hàng đợi tối đa một tác vụ. HTDemucs v4 tách nhạc cụ theo phân đoạn tối đa 7,8 giây để tránh tràn VRAM; Audio Pre-Flight Gate phân loại nguồn đệm Piano, giọng hát đơn âm hay cảnh báo độ tin cậy thấp; Basic Pitch ONNX bóc MIDI kèm trích xuất thông số bài hát (BPM, giọng, quãng nốt, số phím tối thiểu) rồi tự thoát để trả VRAM về 0 MB. Người dùng nghe đối chiếu song song bản gốc và MIDI trên Piano Roll để chỉnh sửa, xuất file .mid; hệ thống ghi lại tỷ lệ nốt sửa tay (Edit Rate).
+  \item Luyện tập thời gian thực và chấm điểm hai trục (Pha 2): Quá trình luyện tập chạy ngoại tuyến hoàn toàn với lõi âm thanh Rust và giao diện nốt rơi 60fps. Ba nguồn đầu vào được chuẩn hóa về cùng một định dạng sự kiện nốt và hỗ trợ ba chế độ Demo, Wait Mode và Play-Along. Ở chế độ Play-Along, thuật toán chấm đồng thời thời điểm nhấn phím (Onset: Đúng nhịp, Sớm, Trễ, Bỏ lỡ) và độ dài giữ phím với các nốt ngân dài (Hold Duration: Nhả sớm, Giữ quá lâu, có xét bàn đạp Sustain Pedal CC64). Nhật ký lỗi từng ô nhịp (note\_error\_logs) lưu tại SQLite cục bộ và đồng bộ metadata khi có mạng.
+  \item Tư vấn sửa lỗi và quản trị tri thức: Người dùng yêu cầu huấn luyện viên AI phân tích trước khi đàn hoặc ngay sau phiên tập, kèm nút tạo nhanh vòng lặp tập chậm (Micro-Drill) tại cụm ô nhịp hay sai. Quản trị viên duyệt bài mẫu, kiểm duyệt kho tài liệu nhạc lý RAG và giám sát chất lượng mô hình trên Web Admin.
+\end{enumerate}
+
+\begin{table}[ht]
+  \centering
+  \caption{Phân tách luồng xử lý theo kiến trúc hệ thống}
+  {\fontsize{11.5pt}{13.8pt}\selectfont
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{3.6cm}|>{\raggedright\arraybackslash}X|}
+    \hline
+    \rowcolor{ctuTableHeader}
+    \centering\textbf{Giai đoạn} & \centering\textbf{Môi trường chạy} & \centering\arraybackslash\textbf{Nhiệm vụ và ràng buộc chính} \\
+    \hline
+    Pha 1: Chuẩn hóa học liệu (MIR) & Cục bộ (Python AI Sidecar) & Chuẩn hóa tín hiệu, tách stem (HTDemucs v4), kiểm định Pre-Flight Gate, bóc MIDI (Basic Pitch ONNX) và lọc nốt rác. Tối đa 1 tác vụ, thoát ngay để trả VRAM về 0 MB. \\
+    \hline
+    Pha 2: Luyện tập thời gian thực & Cục bộ ngoại tuyến (Rust Core + SQLite) & Tổng hợp âm thanh Piano, lọc nhiễu Mic DSP, nhận 3 nguồn đầu vào, vẽ nốt rơi 60fps, chấm điểm 2 trục và lưu note\_error\_logs. Mục tiêu độ trễ $< 20\text{ ms}$, RAM $< 700\text{ MB}$. \\
+    \hline
+    Backend API \& RAG Coach & Máy chủ (Rust Axum + PostgreSQL / pgvector) & Xác thực, đồng bộ metadata, tìm kiếm ngữ nghĩa kho tri thức đã duyệt, gọi LLM sinh phân tích có 4 lớp kiểm soát; có chế độ dự phòng khi ngoại tuyến. \\
+    \hline
+  \end{tabularx}
+  }
+\end{table}
+
+% ==============================================================================
+% MỤC 4: VAI TRÒ CỦA CÁC TÁC NHÂN AI
+% ==============================================================================
+\section{Vai trò của các tác nhân AI trong hệ thống}
+
+Hệ thống phân tách ba nhóm tác nhân AI theo đúng đặc thù xử lý và yêu cầu kiểm soát sai số:
+
+Tác nhân xử lý âm thanh cục bộ gồm HTDemucs v4, lớp kiểm định librosa và Basic Pitch ONNX. Việc chạy trên máy người dùng giúp không phát sinh chi phí máy chủ GPU và giữ nguyên tính riêng tư của file nhạc cá nhân. Do chuyển âm đa âm luôn có khả năng sót hoặc dư nốt ở bản phối dày, hệ thống kết hợp lọc cảnh báo sớm từ Audio Pre-Flight Gate với bước chỉnh sửa thủ công trên Piano Roll trước khi luyện tập.
+
+Tác nhân huấn luyện viên RAG kết hợp mô hình ngôn ngữ lớn (Gemini API) với cơ sở dữ liệu vector pgvector (768 chiều) lưu các tài liệu kỹ thuật luyện ngón và nhạc lý đã qua kiểm duyệt. Tác nhân phục vụ hai thời điểm: trước khi đàn (Pre-Practice, phân tích tĩnh cấu trúc MIDI như mật độ nốt và bước nhảy quãng rộng để cảnh báo đoạn khó) và sau khi đàn (Post-Practice, tổng hợp lỗi thực tế từ note\_error\_logs, truy xuất tài liệu liên quan và sinh vòng lặp Micro-Drill). Để hạn chế ảo giác, luồng RAG áp dụng bốn lớp kiểm soát: chỉ truy xuất tài liệu đã duyệt (verified); tự từ chối khi điểm tương đồng ngữ nghĩa dưới ngưỡng thiết kế (khởi điểm 0,65, sẽ tinh chỉnh qua thực nghiệm); ép định dạng JSON và kiểm tra chỉ số ô nhịp hợp lệ; đặt độ ưu tiên dữ liệu lỗi thực tế cao hơn suy đoán của mô hình. Khi mất mạng hoặc dịch vụ LLM gặp lỗi, ứng dụng chuyển sang bộ quy tắc dự phòng tất định (Offline Fallback) để vẫn chỉ ra cụm ô nhịp sai nhiều nhất và tạo bài tập lặp chậm.
+
+Tác nhân gợi ý thích nghi và phản hồi chất lượng sử dụng điểm số hai trục cùng các nhóm lỗi lặp lại để cập nhật hồ sơ kỹ năng và xếp hạng lại bài gợi ý theo năm tham số. Đồng thời, dữ liệu chênh lệch giữa MIDI do AI tạo ra với bản người dùng đã sửa (Edit Rate) và các báo cáo gợi ý sai được tổng hợp về Web Admin để theo dõi chất lượng thực tế.
+
+\begin{table}[ht]
+  \centering
+  \caption{Tóm tắt vai trò và cơ chế kiểm soát các tác nhân AI}
+  {\fontsize{11.5pt}{13.8pt}\selectfont
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}X|}
+    \hline
+    \rowcolor{ctuTableHeader}
+    \centering\textbf{Tác nhân AI} & \centering\textbf{Vị trí chạy} & \centering\textbf{Đầu vào $\rightarrow$ Đầu ra} & \centering\arraybackslash\textbf{Kiểm soát rủi ro} \\
+    \hline
+    Local MIR (HTDemucs + Basic Pitch) & Cục bộ (Desktop) & File .mp3/.wav $\rightarrow$ MIDI + Metadata bài hát & Pre-Flight Gate lọc nguồn nhiễu; chia đoạn $\le 7{,}8\text{ s}$; lọc nốt ma và cho phép sửa tay Piano Roll. \\
+    \hline
+    RAG Coach (Gemini API + pgvector) & Máy chủ (Backend) & note\_error\_logs / MIDI tĩnh + Kho tri thức $\rightarrow$ Nhận xét \& Micro-Drill & 4 lớp chống ảo giác (tài liệu verified, từ chối $< 0{,}65$, kiểm tra JSON/ô nhịp, ưu tiên log lỗi) + Offline Fallback. \\
+    \hline
+    Gợi ý thích nghi \& Phản hồi & Cục bộ + Máy chủ & Hồ sơ kỹ năng, lịch sử lỗi, Edit Rate $\rightarrow$ Bài gợi ý \& Chỉ số chất lượng & Xếp hạng theo 5 tham số, không khóa cứng lộ trình; tổng hợp báo lỗi về Web Admin. \\
+    \hline
+  \end{tabularx}
+  }
+\end{table}
+
+% ==============================================================================
+% MỤC 5: ĐÁNH GIÁ, CÔNG NGHỆ VÀ KẾ HOẠCH DỰ KIẾN
+% ==============================================================================
+\section{Phương pháp đánh giá, công nghệ và kế hoạch dự kiến}
+
+Hệ thống sẽ được kiểm chứng thực nghiệm trên bốn nhóm tiêu chí (các ngưỡng nêu trong đề cương là chỉ tiêu thiết kế, kết quả thực tế sẽ được đo đạc và báo cáo riêng): độ chính xác chuyển âm qua F1-Score và tỷ lệ sửa tay Edit Rate trên tập bài mẫu; hiệu năng thời gian thực gồm độ trễ âm thanh mục tiêu $< 20\text{ ms}$, RAM Pha 2 $< 700\text{ MB}$ và VRAM trả về 0 MB sau Pha 1; độ tin cậy của RAG Coach qua Faithfulness, Context Recall và tỷ lệ từ chối đúng (Abstention Accuracy) với cả câu hỏi ngoài phạm vi; cuối cùng là kiểm thử tích hợp trọn luồng bốn giai đoạn bao gồm kịch bản mất mạng và môi trường Microphone có tạp âm nền nhẹ.
+
+Về công nghệ, ứng dụng Desktop dùng Tauri v2 kết hợp lõi âm thanh/MIDI viết bằng Rust (cpal, rustysynth, midir) và giao diện React 19 với TypeScript. Tiến trình AI cục bộ dùng Python 3.11 quản lý qua uv cùng HTDemucs v4, Basic Pitch ONNX và librosa. Máy chủ API viết bằng Rust Axum kết nối PostgreSQL/pgvector, đồng bộ với SQLite cục bộ, xác thực qua Firebase Auth và gọi Gemini API cho phân hệ RAG.
+
+\begin{table}[ht]
+  \centering
+  \caption{Kế hoạch triển khai dự kiến các giai đoạn thực hiện luận văn}
+  {\fontsize{11.5pt}{13.8pt}\selectfont
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}X|}
+    \hline
+    \rowcolor{ctuTableHeader}
+    \centering\textbf{Giai đoạn} & \centering\textbf{Hạng mục chính} & \centering\arraybackslash\textbf{Sản phẩm đầu ra dự kiến} \\
+    \hline
+    Giai đoạn 1 & Đặc tả nghiệp vụ và thiết kế kiến trúc & Đặc tả chức năng, sơ đồ Use Case, sơ đồ lớp, thiết kế CSDL (PostgreSQL/SQLite) và giao diện. \\
+    \hline
+    Giai đoạn 2 & Pha 1 (Local AI Sidecar) \& Piano Roll & Pipeline tách stem, Audio Pre-Flight Gate, bóc MIDI cục bộ, lọc nhiễu và trình biên tập Piano Roll. \\
+    \hline
+    Giai đoạn 3 & Pha 2 (Audio Engine \& Chấm điểm) & Giao diện Falling Notes 60fps, lọc nhiễu Mic DSP, 3 nguồn đầu vào, 3 chế độ luyện tập và chấm điểm 2 trục. \\
+    \hline
+    Giai đoạn 4 & Backend API, RAG Coach \& Web Admin & API đồng bộ, kho pgvector, RAG Coach 2 giai đoạn có 4 lớp chống ảo giác, Micro-Drill và Web Admin. \\
+    \hline
+    Giai đoạn 5 & Thực nghiệm đo đạc và viết báo cáo & Bộ số liệu thực nghiệm (F1-Score, độ trễ, VRAM, chỉ số RAG), hoàn thiện mã nguồn và quyển luận văn. \\
+    \hline
+  \end{tabularx}
+  }
+\end{table}
+
+\end{document}
