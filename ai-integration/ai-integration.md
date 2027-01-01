@@ -1,8 +1,8 @@
 ---
 status: approve
-version: 1.0
-updated: 2026-12-29
-source: /spec-review architecture
+version: 2.0
+updated: 2027-01-01
+source: /spec-review architecture + Hướng 2+ chốt phạm vi
 ---
 
 # Đặc tả Tích hợp AI (AI Integration Spec) — LexiStudio
@@ -24,9 +24,12 @@ source: /spec-review architecture
   2. Tách đoạn theo cấu trúc mục lục/đoạn văn với kích thước mục tiêu **`250 – 450 tokens`** (overlap `~10–15%`) để giữ trọn ngữ nghĩa từng kỹ thuật; gắn metadata (`topic`, `level`, `source_name`, `version`, `parent_chunk_id` cho Parent-Child Retrieval).
   3. Gọi `text-embedding-004` sinh `VECTOR(768)` cho từng chunk; chỉ khi `ADMIN` kiểm duyệt chuyển `draft → verified` (`is_verified = true`, `is_active = true`) thì chunk mới được phép đưa vào tập truy xuất.
 - **Sinh chẩn đoán & Hỏi đáp:** `gemini-2.5-flash` gọi qua HTTP (`reqwest`) từ `backend/api/src/modules/rag_coach/` sử dụng **Structured Outputs (JSON Schema)** để ép kiểu JSON đầu ra.
+- **Hai chế độ hoạt động của AI Coach (giải quyết cả bài toán Cold-Start):**
+  1. **Trước khi đàn (*Pre-Practice Plan* — `BR-RAG-06`):** Khi người dùng mở một bài chưa từng đánh thử và chọn *"Hướng dẫn tập bài này"*, Rust `shared-core` chạy **Phân tích tĩnh cấu trúc MIDI (*Static MIDI Analysis*)** trích xuất `detected_bpm`, `total_bars`, `min_midi_note..max_midi_note` (`required_keys`), phân tách 2 tay và các cụm ô nhịp khó (*Hotspot Bars*: mật độ nốt/hợp âm cao nhất). Dữ liệu thật này kết hợp `onboarding_profiles` + `Top-4` chunks `verified` để sinh kế hoạch làm quen bài theo tổ hợp tham số chuẩn (`demo` → `wait` tách tay chậm → lưu ý ô nhịp khó) kèm `MicroDrill` khởi đầu (`session_id = NULL`).
+  2. **Sau khi đàn (*Post-Practice Diagnosis*):** Chèn bảng tóm tắt định lượng từ `note_error_logs` (ô nhịp sai nhiều nhất, lệch `Onset`/`Hold Duration`) và `skill_profiles` + ràng buộc `total_bars` để chẩn đoán nguyên nhân kỹ thuật và sinh `MicroDrill` sửa đúng lỗi.
 - **Cấu trúc System Prompt chuẩn (4 khối cố định):**
   1. *Vai trò & Giới hạn phạm vi:* Chỉ đóng vai Huấn luyện viên Piano dựa trên ngữ cảnh được cấp; cấm bịa mã tài liệu hoặc trả lời ngoài nhạc lý.
-  2. *Sự thật gốc (`Truth Priority`):* Chèn bảng tóm tắt định lượng từ `note_error_logs` (ô nhịp sai nhiều nhất, lệch `Onset`/`Hold Duration`) và `skill_profiles` + ràng buộc `total_bars`.
+  2. *Sự thật gốc (`Truth Priority`):* Chèn kết quả **Static MIDI Analysis** (pha *Pre-Practice*) hoặc bảng tóm tắt định lượng từ `note_error_logs` & `skill_profiles` (pha *Post-Practice*) + ràng buộc `total_bars`.
   3. *Ngữ cảnh truy xuất (`Top-4` chunks `verified`):* Kèm rõ `doc_id` và `source_name` để trích dẫn.
   4. *Đầu ra bắt buộc:* Theo JSON Schema cố định (`diagnosis`, `action_steps`, `cited_doc_ids`, `micro_drill_config`) và đúng ngôn ngữ `ui_lang` (`vi` hoặc `en` từ header `Accept-Language`).
 - **Kịch bản Thực nghiệm Đối chứng (Luận văn):** Đánh giá định lượng trên tập `30–50` tình huống chuẩn, so sánh trực tiếp **Có RAG (4 lớp Guardrails) vs Không có RAG (LLM thuần)** theo các chỉ số `Faithfulness`, `Context Recall`, `Abstention Accuracy` và quét ngưỡng cosine (`0.55..0.75`) — chi tiết căn cứ tham số xem tại `docs/research/parameter-justification.md`.

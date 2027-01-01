@@ -1,8 +1,8 @@
 ---
 status: draft
-version: 1.1
-updated: 2026-12-29
-source: /system-design (Phần 4) + /spec-review architecture
+version: 2.0
+updated: 2027-01-01
+source: /system-design (Phần 4) + /spec-review + Hướng 2+ chốt phạm vi
 ---
 
 # Thiết kế Cơ sở Dữ liệu (Database Design) — LexiStudio
@@ -88,8 +88,9 @@ erDiagram
 | `id` | `UUID` | PK | Định danh hồ sơ khảo sát |
 | `user_id` | `UUID` | UNIQUE, FK → `users.id` | 1–1 với `USER` |
 | `level` | `ENUM` | NOT NULL | `zero` \| `basic` \| `intermediate` |
-| `goal` | `ENUM` | NOT NULL | `favorite_songs` \| `accompaniment` \| `sheet_reading` \| `theory_improv` \| `classical` |
+| `goal` | `ENUM` | NOT NULL | `favorite_songs` \| `accompaniment` \| `technique_building` \| `theory_improv` \| `classical` |
 | `instrument_type` | `ENUM` | NOT NULL | `acoustic_piano` \| `digital_piano` \| `midi_controller` \| `virtual_keyboard` |
+| `key_count` | `SMALLINT` | NOT NULL, DEFAULT `61` | Số phím thiết bị (`25` \| `37` \| `49` \| `61` \| `88`), dùng đối chiếu `songs.required_keys` |
 | `connection_mode` | `ENUM` | NOT NULL | `usb_midi` \| `bt_midi` \| `mic_yin` \| `pc_keyboard` |
 | `daily_minutes` | `SMALLINT` | NOT NULL | `15` \| `30` \| `45` |
 | `reminder_time` | `TIME` | NULL | Khung giờ nhắc tập hằng ngày |
@@ -124,7 +125,12 @@ erDiagram
 | `approval_status` | `ENUM` | NOT NULL | `private` \| `pending_review` \| `approved` \| `rejected` \| `archived` |
 | `submitted_version_id` | `UUID` | FK → `midi_versions.id`, NULL | Snapshot `MidiVersion` đóng băng lúc gửi duyệt (`BR-MIR-07`) |
 | `rejection_reason` | `TEXT` | NULL | Lý do từ chối từ `ADMIN` |
-| `difficulty` | `ENUM` | NOT NULL | `beginner` \| `intermediate` \| `advanced` |
+| `difficulty` | `ENUM` | NOT NULL | `beginner` \| `intermediate` \| `advanced` *(Rust gợi ý từ MIDI, Admin chốt khi duyệt)* |
+| `genre` | `ENUM` | NULL | `pop` \| `classical` \| `soundtrack` \| `ballad` *(User/Admin gán, dùng chấm điểm đề xuất)* |
+| `primary_skill` | `ENUM` | NULL | `rhythm` \| `fingering` \| `chord_transition` \| `voicing` *(Rust gợi ý từ MIDI, Admin chốt)* |
+| `min_midi_note` | `SMALLINT` | NULL | Nốt MIDI thấp nhất (`0..127`), tự trích xuất từ MIDI |
+| `max_midi_note` | `SMALLINT` | NULL | Nốt MIDI cao nhất (`0..127`), tự trích xuất từ MIDI |
+| `required_keys` | `SMALLINT` | NULL | Ngưỡng số phím khuyến nghị (`25` \| `37` \| `49` \| `61` \| `88`) quy đổi từ `max - min + 1` |
 | `detected_bpm` | `REAL` | NOT NULL | Nhịp BPM (`40..220`) |
 | `detected_key` | `VARCHAR(24)` | NOT NULL | Giọng/Tone (ví dụ `D Major`, `A Minor`) |
 | `duration_ms` | `INT` | NOT NULL | Thời lượng bài (tối đa `900000` ms = 15p) |
@@ -166,7 +172,7 @@ erDiagram
 | `user_id` | `UUID` | FK → `users.id` | Người tập |
 | `song_id` | `UUID` | FK → `songs.id` | Bài đã tập |
 | `midi_version_id` | `UUID` | FK → `midi_versions.id` | Phiên bản MIDI dùng để chấm |
-| `mode` | `ENUM` | NOT NULL | `wait` \| `play_along` |
+| `mode` | `ENUM` | NOT NULL | `wait` \| `play_along` *(chế độ `demo` chỉ nghe mẫu, không lưu phiên chấm điểm)* |
 | `input_source` | `ENUM` | NOT NULL | `midi` \| `keyboard_fl` \| `keyboard_scale` \| `mic` |
 | `tempo_ratio` | `REAL` | NOT NULL | Tỷ lệ tốc độ thực tế |
 | `accuracy_score` | `REAL` | NOT NULL | Điểm chính xác (`0..100`) |
@@ -200,7 +206,7 @@ erDiagram
 | `created_at` | `TIMESTAMPTZ` | NOT NULL | Thời điểm tạo |
 
 #### `micro_drills`
-- `id` (PK), `user_id` (FK), `session_id` (FK → `practice_sessions.id`), `song_id` (FK), `start_bar` (`INT`), `end_bar` (`INT`, `CHECK (start_bar >= 1 AND end_bar >= start_bar)`), `target_tempo_ratio` (`REAL`, `CHECK (target_tempo_ratio BETWEEN 0.5 AND 1.0)`), `hand_focus` (`both` \| `right` \| `left`), `rag_diagnosis` (`TEXT`), `cited_doc_ids` (`JSONB`), `abstention_fallback` (`BOOLEAN`), `drill_feedback` (`none` \| `helpful` \| `flagged_invalid`), `resolved_by` (`UUID`, FK → `users.id`, NULL), `resolved_at` (`TIMESTAMPTZ`, NULL), `resolution_note` (`TEXT`, NULL), `is_completed` (`BOOLEAN`), `created_at`.
+- `id` (PK), `user_id` (FK), `session_id` (FK → `practice_sessions.id`, NULL — `NULL` nếu sinh từ giai đoạn *Pre-Practice* trước khi đánh thử), `song_id` (FK), `start_bar` (`INT`), `end_bar` (`INT`, `CHECK (start_bar >= 1 AND end_bar >= start_bar)`), `target_tempo_ratio` (`REAL`, `CHECK (target_tempo_ratio BETWEEN 0.5 AND 1.0)`), `hand_focus` (`both` \| `right` \| `left`), `rag_diagnosis` (`TEXT`), `cited_doc_ids` (`JSONB`), `abstention_fallback` (`BOOLEAN`), `drill_feedback` (`none` \| `helpful` \| `flagged_invalid`), `resolved_by` (`UUID`, FK → `users.id`, NULL), `resolved_at` (`TIMESTAMPTZ`, NULL), `resolution_note` (`TEXT`, NULL), `is_completed` (`BOOLEAN`), `created_at`.
 
 ---
 
@@ -220,7 +226,7 @@ erDiagram
 | `created_at` | `TIMESTAMPTZ` | NOT NULL | Thời điểm ghi nhận |
 
 #### `ai_telemetry_logs`
-- `id` (PK), `user_id` (FK), `song_id` (FK, NULL), `pipeline_stage` (`VARCHAR`, ví dụ `transcription` \| `rag_diagnose` \| `rag_chat`), `model_name` (`VARCHAR`), `duration_ms` (`INT`), `edit_rate_pct` (`REAL`, NULL), `is_abstained` (`BOOLEAN`, DEFAULT `false`), `created_at`.
+- `id` (PK), `user_id` (FK), `song_id` (FK, NULL), `pipeline_stage` (`VARCHAR`, ví dụ `transcription` \| `rag_pre_practice` \| `rag_diagnose` \| `rag_chat`), `model_name` (`VARCHAR`), `duration_ms` (`INT`), `edit_rate_pct` (`REAL`, NULL), `is_abstained` (`BOOLEAN`, DEFAULT `false`), `created_at`.
 
 #### `system_configs`
 | Cột | Kiểu | Ràng buộc | Mô tả |

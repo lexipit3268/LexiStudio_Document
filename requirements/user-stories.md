@@ -1,8 +1,8 @@
 ---
 status: draft
-version: 1.1
-updated: 2026-12-29
-source: /product-spec (Nhóm 6) + /spec-review
+version: 2.0
+updated: 2027-01-01
+source: /product-spec (Nhóm 6) + /spec-review + Hướng 2+ chốt phạm vi
 ---
 
 # User Stories & Kịch bản Nghiệm thu (Gherkin) — LexiStudio
@@ -33,22 +33,24 @@ Scenario: Tài khoản bị khóa bị chặn đăng nhập
 
 ---
 
-## US-02 `[P0]` — Onboarding 5 bước & Lộ trình học tập từ AI đề xuất
+## US-02 `[P0]` — Onboarding 5 bước, Đề xuất Trang chủ & Không gian luyện tập theo bài
 - **Vai trò:** `USER`
 - **Quy tắc liên quan:** `BR-ONB-01`, `BR-ONB-02`, `BR-ONB-03`
-- **Mô tả:** Là một `USER` mới, tôi muốn trả lời 5 nhóm câu hỏi khảo sát để hệ thống tự cấu hình thiết bị đầu vào và AI đề xuất lộ trình học từng chặng mở khóa theo tiến độ thực tế.
+- **Mô tả:** Là một `USER` mới, tôi muốn trả lời 5 nhóm câu hỏi khảo sát (gồm cả số phím thiết bị `25/37/49/61/88`) để hệ thống tự cấu hình đầu vào, đề xuất bài phù hợp theo 5 tham số trên Trang chủ và cho phép tôi luyện tập song song nhiều bài dở mà không bị khóa cứng.
 
 ```gherkin
-Scenario: Hoàn tất 5 bước Onboarding và nhận lộ trình học
+Scenario: Hoàn tất 5 bước Onboarding và nhận đề xuất bài trên Trang chủ
   Given USER đã đăng nhập và mở hộp thoại Onboarding
-  When USER chọn trình độ "basic", mục tiêu "favorite_songs", nhạc cụ "digital_piano", kết nối "usb_midi" và thời lượng 30 phút/ngày
+  When USER chọn trình độ "basic", mục tiêu "favorite_songs", nhạc cụ "midi_controller", key_count = 25, kết nối "usb_midi" và thời lượng 30 phút/ngày
   Then hệ thống lưu hồ sơ Onboarding và đặt input_source mặc định là "midi"
-  And khởi tạo SkillProfile ban đầu cùng các LearningPathStep từ kho bài "approved"
+  And khởi tạo SkillProfile ban đầu cùng danh sách bài đề xuất từ kho "approved" xếp hạng theo 5 tham số (độ khó, kỹ năng yếu, gu nhạc, tương thích số phím, thời lượng/BPM)
+  And mỗi thẻ bài hiển thị rõ nhãn số phím yêu cầu (ví dụ "25 phím · C3–C5")
 
-Scenario: Hoàn thành chặng lộ trình khi đạt độ chính xác >= 75%
-  Given USER đang ở chặng 2 có status "current"
-  When USER hoàn tất bài tập ở chế độ "wait" hoặc "play_along" đạt độ chính xác 82% (>= 75%)
-  Then chặng 2 chuyển sang status "completed" và tự động mở chặng 3 sang "current"
+Scenario: Duy trì nhiều bài luyện dở song song và hoàn thành chặng gợi ý >= 75%
+  Given USER đang có 2 bài luyện dở trong mục "Đang luyện dở" và đang ở chặng gợi ý số 2
+  When USER tự do mở một bài khác trong kho hoặc hoàn tất bài ở chặng 2 đạt độ chính xác 82% (>= 75%)
+  Then hệ thống vẫn giữ nguyên tiến độ và MicroDrill riêng của các bài đang luyện dở
+  And chặng 2 chuyển sang status "completed" và đánh dấu chặng 3 sang "current"
 
 Scenario: Bỏ qua Onboarding để tập bài tự do ngay
   Given USER mở ứng dụng lần đầu
@@ -160,12 +162,18 @@ Scenario: Bị chặn gửi đóng góp khi chưa chốt bản Verified
 
 ---
 
-## US-07 `[P0]` — Luyện tập trên 3 nguồn đầu vào thống nhất & Chế độ Wait Mode
+## US-07 `[P0]` — Luyện tập trên 3 nguồn đầu vào thống nhất, Chế độ Demo & Wait Mode
 - **Vai trò:** `USER`
 - **Quy tắc liên quan:** `BR-PRAC-01`, `BR-PRAC-03`
-- **Mô tả:** Là một `USER`, tôi muốn chọn luyện tập qua USB/BT MIDI, Bàn phím máy tính (*FL Key* hoặc *Scale Lock* khóa theo tone bài hát) hoặc Micro YIN, và dùng *Wait Mode* để vỡ bài từng nốt.
+- **Mô tả:** Là một `USER`, tôi muốn chọn luyện tập qua USB/BT MIDI, Bàn phím máy tính (*FL Key* hoặc *Scale Lock* khóa theo tone bài hát) hoặc Micro YIN, xem nghe mẫu (*Demo*) và dùng *Wait Mode* để làm quen từng nốt chậm rãi.
 
 ```gherkin
+Scenario: Nghe mẫu ở chế độ Demo trước khi tự đánh
+  Given USER mở một bài hát mới và bật practice_mode = "demo"
+  When USER bấm Phát
+  Then hệ thống phát âm thanh MIDI mẫu đồng bộ sáng phím trên Falling Notes
+  And không ghi nhận lỗi hay tạo bản ghi NoteErrorLog
+
 Scenario: Wait Mode dừng chờ đúng nốt rồi tự chạy tiếp
   Given USER bật practice_mode = "wait" với input_source = "keyboard_scale" (khóa theo giọng D Major)
   When nốt rơi chạm vạch đích
@@ -200,12 +208,18 @@ Scenario: Đạp Sustain Pedal (CC64) không bị phạt oan lỗi Early Release
 
 ---
 
-## US-09 `[P0]` — Chẩn đoán Data-Grounded RAG, Chạy Micro-Drill 1-Click, Fallback Offline & Gắn cờ báo sai
+## US-09 `[P0]` — Tư vấn AI Coach 2 giai đoạn (Pre-Practice & Post-Practice), Micro-Drill 1-Click & Fallback Offline
 - **Vai trò:** `USER`
-- **Quy tắc liên quan:** `BR-RAG-01`, `BR-RAG-02`, `BR-RAG-03`, `BR-RAG-04`, `BR-RAG-05`
-- **Mô tả:** Là một `USER`, sau khi tập xong tôi muốn xem bản đồ lỗi theo ô nhịp, nhận chẩn đoán kèm trích dẫn giáo trình từ RAG, bấm **1 click** để chạy ngay **Micro-Drill**, vẫn nhận được bài tập Fallback khi mất mạng/LLM lỗi, và có thể gắn cờ nếu thấy gợi ý sai.
+- **Quy tắc liên quan:** `BR-RAG-01`, `BR-RAG-02`, `BR-RAG-03`, `BR-RAG-04`, `BR-RAG-05`, `BR-RAG-06`
+- **Mô tả:** Là một `USER`, tôi muốn nhận hướng dẫn kế hoạch luyện tập ngay cả khi **chưa đánh thử lần nào (*Pre-Practice*)**, sau khi tập xong nhận chẩn đoán định lượng kèm trích dẫn giáo trình (*Post-Practice*), bấm **1 click** để chạy ngay **Micro-Drill**, vẫn có Fallback khi offline và gắn cờ nếu gợi ý sai.
 
 ```gherkin
+Scenario: Nhận Kế hoạch luyện tập trước khi đàn (Pre-Practice) khi chưa có phiên tập
+  Given USER mở một bài hát lần đầu và chưa có PracticeSession nào
+  When USER bấm "Hướng dẫn tập bài này"
+  Then Rust Core chạy Phân tích tĩnh cấu trúc MIDI (tempo, số ô nhịp, quãng phím, ô nhịp dày nốt/khó nhất)
+  And AI Coach kết hợp onboarding_profile + kho nhạc lý "verified" trả về kế hoạch làm quen bài theo tham số chuẩn (nghe mẫu Demo -> Wait Mode tách tay chậm -> lưu ý ô nhịp khó) kèm Micro-Drill khởi đầu hợp lệ
+
 Scenario: Nhận chẩn đoán có trích dẫn và bấm Chạy Micro-Drill 1-click
   Given USER vừa hoàn tất phiên tập bị lệch nhịp nhiều ở ô nhịp 3–4
   When hệ thống truy vấn kho nhạc lý "verified" có cosine similarity >= 0.65

@@ -1,8 +1,8 @@
 ---
 status: draft
-version: 1.2
-updated: 2026-12-29
-source: /product-spec (Nhóm 4) + /spec-review (business & architecture)
+version: 2.0
+updated: 2027-01-01
+source: /product-spec (Nhóm 4) + /spec-review + Hướng 2+ chốt phạm vi
 ---
 
 # Danh mục Thực thể, Trạng thái & Thông báo (Enums) — LexiStudio
@@ -30,7 +30,7 @@ source: /product-spec (Nhóm 4) + /spec-review (business & architecture)
 ### `learner_level`
 | Giá trị | Ý nghĩa |
 | :--- | :--- |
-| `zero` | Mới tinh (số 0, chưa biết đọc nốt) |
+| `zero` | Mới làm quen (chưa biết đọc bản nhạc, cần luyện trực quan chậm với Wait Mode) |
 | `basic` | Cơ bản (biết nốt / hợp âm đơn giản) |
 | `intermediate` | Trung cấp (đã chơi được bài hoàn chỉnh) |
 
@@ -39,15 +39,16 @@ source: /product-spec (Nhóm 4) + /spec-review (business & architecture)
 | :--- | :--- |
 | `favorite_songs` | Chơi giải trí theo bài hát yêu thích |
 | `accompaniment` | Đệm hát cơ bản & nâng cao |
-| `sheet_reading` | Đọc bản nhạc & thị tấu |
-| `theory_improv` | Học nhạc lý & ứng tác theo Scale |
+| `technique_building` | Cải thiện nhịp điệu, trường độ & kỹ thuật ngón |
+| `theory_improv` | Học nhạc lý thực hành & ứng tác theo Scale |
 | `classical` | Luyện kỹ thuật cổ điển |
 
-### `instrument_type` & `connection_mode`
+### `instrument_type`, `connection_mode` & `keyboard_key_count`
 - `instrument_type`: `acoustic_piano` | `digital_piano` | `midi_controller` | `virtual_keyboard`
 - `connection_mode`: `usb_midi` | `bt_midi` | `mic_yin` | `pc_keyboard`
+- `keyboard_key_count` *(SMALLINT)*: `25` | `37` | `49` | `61` | `88` *(số phím của thiết bị người dùng; dùng để đối chiếu với `songs.required_keys` khi đề xuất bài)*
 - `age_group`: `kid` | `student` | `adult`
-- `music_taste`: `pop` | `classical` | `soundtrack` | `ballad`
+- `music_taste` / `song_genre`: `pop` | `classical` | `soundtrack` | `ballad`
 
 ### `learning_path_step_status`
 | Giá trị | Ý nghĩa | Chuyển sang |
@@ -88,7 +89,7 @@ source: /product-spec (Nhóm 4) + /spec-review (business & architecture)
 ## 3. Luyện tập & Chấm điểm 2 trục
 
 ### `practice_mode`, `input_source`, `hand_focus`
-- `practice_mode`: `wait` *(chờ bấm đúng)* | `play_along` *(chạy theo nhịp & chấm điểm)*
+- `practice_mode`: `demo` *(nghe mẫu kèm sáng phím Falling Notes để làm quen bài)* | `wait` *(chờ bấm đúng từng nốt)* | `play_along` *(chạy theo nhịp & chấm điểm 2 trục)*
 - `input_source`: `midi` | `keyboard_fl` | `keyboard_scale` | `mic`
 - `hand_focus`: `both` | `right` | `left`
 
