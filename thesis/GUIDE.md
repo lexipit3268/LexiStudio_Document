@@ -1,6 +1,6 @@
 # Quy định & Bố cục Luận văn Tốt nghiệp (KTPM — ĐHCT)
 
-> Chuẩn hóa cấu trúc **3 Phần (`PHẦN I` – `PHẦN II` – `PHẦN III`) + Phụ lục `A/B/C`** theo luận văn mẫu K49 ([Bao_cao_luan_van_final_NHI.pdf](references/Bao_cao_luan_van_final_NHI.pdf)), kết hợp quy tắc trình bày và rubric học phần CT553 ([CT553.pdf](references/CT553.pdf)). Độ dày: **tối thiểu 50 trang, tối đa 80 trang** (không tính phụ lục).
+> Chuẩn hóa cấu trúc **3 Phần (`PHẦN I` – `PHẦN II` – `PHẦN III`) + Phụ lục `A/B/C`** theo luận văn mẫu K49 ([Bao_cao_luan_van_final_NHI.pdf](references/Bao_cao_luan_van_final_NHI.pdf)), kết hợp quy tắc trình bày và rubric học phần CT553 ([CT553.pdf](references/CT553.pdf)). Độ dày: **tối thiểu 50 trang** (không tính phụ lục).
 
 ---
 
@@ -95,7 +95,7 @@
 - **Định dạng Bảng (Table — tham chiếu trực tiếp từ `Bao_cao_luan_van_final_NHI.pdf`):** Có 2 kiểu bảng chuẩn được sử dụng xuyên suốt (tên bảng đặt phía trên, cỡ `12pt`, *Bold Italic*):
   1. *Bảng dữ liệu / So sánh / Tổng hợp (ví dụ Bảng 1.16):* Viền lưới đầy đủ (cả ngang lẫn dọc `|...|`), hàng tiêu đề nền xanh nhạt (`#D9E2F3`), chữ **in đậm**, căn giữa ngang/dọc; các ô dữ liệu cỡ `11.5–12pt` căn trái.
   2. *Bảng đặc tả Use Case / Key-Value 2 cột (ví dụ Bảng 1.3):* Viền lưới đầy đủ, không có hàng tiêu đề ngang; cột trái chứa nhãn thuộc tính chữ **in đậm** (nền trắng), cột phải chứa nội dung mô tả chữ thường căn trái.
-- **Độ dày luận văn:** Tối thiểu `50 trang` và **tối đa `80 trang`** (không tính phụ lục).
+- **Độ dày luận văn:** Tối thiểu `50 trang` (không tính phụ lục).
 
 ### Bảng định dạng các đề mục
 
