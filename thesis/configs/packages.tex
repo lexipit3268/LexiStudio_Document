@@ -26,6 +26,8 @@
 % CẤM dùng pdflscape quay ngang trang giấy! Dùng rotating (sidewaysfigure) để chỉ xoay hình + caption 90° trên trang A4 Portrait.
 \usepackage{rotating}
 \usepackage{caption}
+\usepackage{silence}
+\WarningFilter{caption}{Unused}
 \usepackage{etoolbox}
 \usepackage[table]{xcolor}
 
@@ -95,3 +97,4 @@
 
 \hyphenpenalty=10000
 \exhyphenpenalty=10000
+\emergencystretch=1.5em
